@@ -583,7 +583,7 @@ body.theme-contrast .site-header {
 }
 
 .summit-pulse {
-  transform-origin: 82px 86px;
+  transform-origin: 96px 78px;
   animation: summitGlow 3s ease-in-out infinite;
 }
 
@@ -591,19 +591,73 @@ body.theme-contrast .site-header {
   animation: summitTwinkle 2.6s ease-in-out infinite;
 }
 
+.cloud-drift-1 {
+  animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.cloud-drift-2 {
+  animation: cloudDrift 18s ease-in-out infinite reverse;
+}
+
+.flag-wave {
+  transform-origin: 88px 80px;
+  animation: flagWave 2.2s ease-in-out infinite;
+}
+
+.char-walk {
+  animation: charBob 0.65s ease-in-out infinite;
+}
+
+.char-walk-2 {
+  animation-delay: 0.2s;
+}
+
+.char-walk-3 {
+  animation-delay: 0.4s;
+}
+
+.note-float {
+  animation: noteFloat 1.8s ease-in-out infinite;
+}
+
 .hero-story-card.anim-paused .summit-pulse,
-.hero-story-card.anim-paused .summit-sparkles {
+.hero-story-card.anim-paused .summit-sparkles,
+.hero-story-card.anim-paused .cloud-drift-1,
+.hero-story-card.anim-paused .cloud-drift-2,
+.hero-story-card.anim-paused .flag-wave,
+.hero-story-card.anim-paused .char-walk,
+.hero-story-card.anim-paused .note-float {
   animation-play-state: paused;
 }
 
 @keyframes summitGlow {
-  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
   50% { opacity: 1; transform: scale(1.1); }
 }
 
 @keyframes summitTwinkle {
   0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+
+@keyframes flagWave {
+  0%, 100% { transform: skewY(0deg); }
+  50% { transform: skewY(-5deg); }
+}
+
+@keyframes charBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+@keyframes noteFloat {
+  0%, 100% { opacity: 0.45; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
 }
 
 .story-legend {
@@ -672,7 +726,12 @@ body.theme-contrast .site-header {
 
 @media (prefers-reduced-motion: reduce) {
   .summit-pulse,
-  .summit-sparkles {
+  .summit-sparkles,
+  .cloud-drift-1,
+  .cloud-drift-2,
+  .flag-wave,
+  .char-walk,
+  .note-float {
     animation: none;
   }
 }

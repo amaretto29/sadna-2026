@@ -895,14 +895,38 @@ function initGuideBot() {
   );
 }
 
-/* 9. Hero Story Animation Play/Pause Control */
+/* 9. Hero Story Animation Play/Pause Control & Story Beats */
 function initHeroStory() {
   const svg = document.getElementById("hero-story-svg");
   const toggleBtn = document.getElementById("hero-anim-toggle");
+  const storyLineEl = document.getElementById("hero-story-line");
   const card = svg?.closest(".hero-story-card");
   if (!svg || !toggleBtn) return;
 
+  const beats = [
+    "כל לומד יוצא לדרך עם הכלי שהכי מתאים למוח שלו — ספר, אוזניות או מפת חשיבה.",
+    "השבילים שונים והקצב שונה, אבל כל צעד קדימה בונה ביטחון ועצמאות.",
+    "כשמתאימים את השביל והכלים, כולם נפגשים בסוף באותה פסגה."
+  ];
+
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let beatIdx = 0;
+  let timerId = null;
+
+  function startBeats() {
+    if (!storyLineEl || timerId) return;
+    timerId = window.setInterval(() => {
+      beatIdx = (beatIdx + 1) % beats.length;
+      storyLineEl.textContent = beats[beatIdx];
+    }, 3300);
+  }
+
+  function stopBeats() {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
 
   function applyPauseState() {
     if (paused) {
@@ -910,11 +934,13 @@ function initHeroStory() {
       card?.classList.add("anim-paused");
       toggleBtn.textContent = "הפעל ▶";
       toggleBtn.setAttribute("aria-pressed", "true");
+      stopBeats();
     } else {
       if (typeof svg.unpauseAnimations === "function") svg.unpauseAnimations();
       card?.classList.remove("anim-paused");
       toggleBtn.textContent = "השהה ⏸";
       toggleBtn.setAttribute("aria-pressed", "false");
+      startBeats();
     }
   }
 
