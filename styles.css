@@ -1929,6 +1929,300 @@ body.theme-contrast .site-header {
 }
 
 /* ==========================================================================
+   ADHD, Executive Functions & Strategies (#adhd-ef)
+   ========================================================================== */
+.section-tint {
+  background: linear-gradient(180deg, var(--bg-surface-soft) 0%, var(--bg-page) 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ef-callout {
+  margin-bottom: 36px;
+}
+
+.ef-block {
+  margin-bottom: 36px;
+}
+
+.ef-block-header {
+  margin-bottom: 22px;
+}
+
+.ef-block-header h3 {
+  font-size: 1.38rem;
+  margin-bottom: 6px;
+}
+
+.ef-block-header p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+.ef-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.ef-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ef-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.ef-num {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--brand-sage);
+  background: var(--brand-sage-soft);
+  padding: 3px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.ef-card h4 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.ef-card p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.ef-strategies-box {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Instant Q&A Guide Bot
+   ========================================================================== */
+.guide-bot {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bot-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brand-primary);
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bot-launcher:hover {
+  background: var(--brand-primary-dark);
+  transform: translateY(-2px);
+}
+
+.bot-panel {
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  max-height: min(600px, calc(100vh - 110px));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.22s ease;
+}
+
+.bot-panel[hidden] {
+  display: none;
+}
+
+.bot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.bot-header-info strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+}
+
+.bot-header-info small {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bot-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bot-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.bot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-page);
+}
+
+.bot-msg {
+  max-width: 90%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.bot-msg-text {
+  white-space: pre-wrap;
+}
+
+.bot-msg-bot {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-top-right-radius: 4px;
+}
+
+.bot-msg-user {
+  align-self: flex-end;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  border-top-left-radius: 4px;
+}
+
+.bot-jump-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-sage);
+}
+
+.bot-jump-link:hover {
+  text-decoration: underline;
+}
+
+.bot-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bot-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bot-chip:hover {
+  background: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+}
+
+.bot-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bot-input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+}
+
+.bot-input-row input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
+.bot-send {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bot-send:hover {
+  background: var(--brand-primary-dark);
+}
+
+.bot-footnote {
+  padding: 7px 14px;
+  background: var(--bg-surface-soft);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
    Responsive Design
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -1970,6 +2264,7 @@ body.theme-contrast .site-header {
   }
 
   .info-grid-3,
+  .ef-grid,
   .myths-grid,
   .chips-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1993,6 +2288,7 @@ body.theme-contrast .site-header {
 
   .hero-pillars,
   .info-grid-3,
+  .ef-grid,
   .tabs-nav,
   .level-tabs,
   .signs-list,
@@ -2023,13 +2319,24 @@ body.theme-contrast .site-header {
   .btn-a11y-toggle span {
     display: none;
   }
+
+  .guide-bot {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .bot-launcher {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
 }
 
 @media print {
   .site-header,
   .reading-ruler,
   .hero-cta,
-  .a11y-bar {
+  .a11y-bar,
+  .guide-bot {
     display: none !important;
   }
 

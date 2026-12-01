@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMythCards();
   initScrollSpy();
   initComments();
+  initGuideBot();
 });
 
 /* 1. Mobile Navigation */
@@ -501,4 +502,360 @@ function initComments() {
     }
   });
 }
+
+/* 8. Instant Q&A Guide Bot (Client-Side Hebrew Retrieval from Site Content) */
+function initGuideBot() {
+  const launcher = document.getElementById("bot-launcher");
+  const panel = document.getElementById("bot-panel");
+  const closeBtn = document.getElementById("bot-close");
+  const messagesEl = document.getElementById("bot-messages");
+  const form = document.getElementById("bot-form");
+  const input = document.getElementById("bot-input");
+  const suggestions = document.getElementById("bot-suggestions");
+
+  if (!launcher || !panel || !messagesEl || !form || !input) return;
+
+  const kb = [
+    {
+      id: "malal-vs-regional",
+      keywords: ["מלקויות", "מלקות", "ללמידה", "מלל", "מחוזית", "ועדת", "ועדה", "התאמות", "שפח", "סמל", "ערר", "ערעור", "רשות", "רשויות", "חריגים", "מועדי", "הגשה"],
+      phrases: ["מלקויות ללמידה", "מלקות ללמידה", "ועדת התאמות", "ועדה מחוזית", "תיק סמל", "ערר מלל"],
+      answer:
+        "סל ההתאמות זהה בכל הארץ, אך מסלול האישור תלוי בשאלה האם חטיבת הביניים פועלת בתוכנית \"מלקויות ללמידה\" (מל\"ל):\n" +
+        "• ברשויות שבתוכנית מל\"ל: מתקיים מעקב מתועד בחט\"ב (תיק סמ\"ל) והפניה בכיתה ט' לאבחון מסובסד במערך מל\"ל בשפ\"ח. ההתאמות עוברות אוטומטית לתיכון — ואין להגיש לוועדה מחוזית (ערר מוגש במחצית א' של י').\n" +
+        "• ברשויות שאינן בתוכנית: מבצעים אבחון פרטי (או במלגת אבחון דרך ביה\"ס), ועדה בית-ספרית מאשרת רמה 1 ומגישה לוועדת התאמות מחוזית עבור רמות 2–3 (שני מועדים בכיתה י': דצמבר/ינואר ויוני; ערעור לוועדת ערעורים עליונה).",
+      sectionId: "assessment",
+      sectionLabel: "מעבר להשוואה המלאה: מל\"ל מול ועדה מחוזית"
+    },
+    {
+      id: "levels",
+      keywords: ["רמה", "רמות", "התאמות", "התאמה", "היבחנות", "בגרות", "בגרויות", "הארכת", "תוספת", "זמן", "25", "הגדלת", "השמעה", "הקראה", "הקלדה", "itest", "מותאם", "בעל", "פה", "הקלטה", "שגיאות", "כתיב", "נוסחאות", "המרת"],
+      phrases: ["תוספת זמן", "הארכת זמן", "מבחן מותאם", "בעל פה", "שגיאות כתיב", "דף נוסחאות", "השמעת שאלון", "הקלדת תשובות", "רמה 1", "רמה 2", "רמה 3"],
+      answer:
+        "משרד החינוך מחלק את ההתאמות בבגרויות ל-3 רמות (תקפות עד גיל 25):\n" +
+        "• רמה 1 (סמכות ועדה בית-ספרית, ללא חובת אבחון): הארכת זמן 25% והגדלת שאלון. (דף נוסחאות מורחב במתמטיקה פתוח לכלל התלמידים בתוכנית החדשה).\n" +
+        "• רמה 2 (ועדה מחוזית/מל\"ל, אבחון דידקטי או פסיכודידקטי): השמעת שאלון (iTest/MP3), הקלדת תשובות (iTest בלבד), שילוב השמעה+הקלדה באנגלית (עדכון תשפ\"ה–תשפ\"ו), והתעלמות משגיאות כתיב בשפות בלבד כנלווית.\n" +
+        "• רמה 3 (ועדה מחוזית/מל\"ל, אבחון פסיכודידקטי): מבחן מותאם, היבחנות בעל-פה (חדש מתשפ\"ו: בהקלטה עצמית ב-iTest במקצועות רבי מלל), מתוקשב באנגלית (השמעה+הקלטה) והמרת מתמטיקה. אין כפל רמה 3 באותו מקצוע.",
+      sectionId: "assessment",
+      sectionLabel: "לפירוט המלא של 3 רמות ההתאמות"
+    },
+    {
+      id: "criteria",
+      keywords: ["קריטריונים", "תנאים", "תנאי", "זכאות", "זכאי", "לקבל", "משווים", "משווה", "מבחן", "rti", "תיעוד", "סודיות"],
+      phrases: ["תנאי סף", "מבחנים משווים", "מי זכאי", "קריטריונים לקבלת"],
+      answer:
+        "אישור התאמות אינו אוטומטי רק מעצם האבחון, ומחייב 4 תנאי סף עיקריים:\n" +
+        "1. מקור נוירו-התפתחותי ותפקוד תלמידאי תקין (הידע קיים בכיתה, והקושי אינו חסך לימודי או היעדרויות).\n" +
+        "2. מיצוי התערבות חינוכית ותיעוד מתמשך (מודל RTI), חוות דעת רוב המורים ותעודות.\n" +
+        "3. מבחנים משווים ברמות 2–3 (אותו מבחן עם ובלי התאמה) המוכיחים פער מהותי באיכות התשובה והציון.\n" +
+        "4. אבחון תקף (מ-1.7 של סיום כיתה ו' ואילך), הסכמת לפחות 3 חברי ועדה בית-ספרית וחתימת הורים על ויתור סודיות.",
+      sectionId: "assessment",
+      sectionLabel: "לקריטריונים המלאים לקבלת התאמות"
+    },
+    {
+      id: "assessment-types",
+      keywords: ["אבחון", "דידקטי", "פסיכודידקטי", "פסיכולוג", "מאבחן", "תוקף", "מתי", "גיל", "כיתה", "מתל", "אקדמיה", "סטודנטים"],
+      phrases: ["אבחון דידקטי", "אבחון פסיכודידקטי", "מאיזה גיל", "תוקף אבחון"],
+      answer:
+        "• אבחון דידקטי (מאבחן דידקטי מוסמך): ממפה מיומנויות למידה ומשמש בסיס להתאמות ברמה 2.\n" +
+        "• אבחון פסיכודידקטי (פסיכולוג חינוכי מומחה, או פסיכולוגי+דידקטי): כולל הערכה קוגניטיבית ורגשית ומאפשר בקשת כל הרמות כולל רמה 3.\n" +
+        "• תוקף וגיל: אבחון רשמי נעשה לרוב מאמצע/סוף כיתה ב'; לבגרויות תקף אבחון שנערך החל מ-1.7 של סיום כיתה ו'. באקדמיה רוב המוסדות מכירים באבחון מת\"ל.",
+      sectionId: "assessment",
+      sectionLabel: "להשוואה בין אבחון דידקטי לפסיכודידקטי"
+    },
+    {
+      id: "adhd",
+      keywords: ["קשב", "ריכוז", "adhd", "היפראקטיביות", "פעלתנות", "אימפולסיביות", "היפר", "פוקוס", "תרופה", "תרופתי", "ריטלין", "נוירולוג", "פסיכיאטר", "רופא"],
+      phrases: ["הפרעת קשב", "הפרעות קשב", "היפר פוקוס", "טיפול תרופתי", "אבחון קשב"],
+      answer:
+        "הפרעת קשב ופעלתנות יתר (ADHD) היא הפרעה נוירו-התפתחותית בוויסות הקשב ובתפקודים הניהוליים (כ-5%–10% מהילדים, ויש לה חפיפה של 30%–50% עם לקויות למידה). היא כוללת ליקוי בקשב (גם בלי היפראקטיביות — שכיח במיוחד אצל בנות), פעלתנות יתר/אימפולסיביות, ולעיתים היפר-פוקוס בנושאים מרתקים.\n" +
+        "לפי חוזר משרד הבריאות (15/2021), אבחון ADHD מבוצע רק ע\"י רופא מומחה (נוירולוג/פסיכיאטר/רופא ילדים שהוכשר) או פסיכולוג מומחה שהתמחה בתחום (עם הפניה לרופא). אין תרופה ללקות למידה עצמה, אך ב-ADHD טיפול בקשב לצד אסטרטגיות למידה יכול לעזור מאוד.",
+      sectionId: "adhd-ef",
+      sectionLabel: "למקטע הפרעת קשב ותפקודים ניהוליים"
+    },
+    {
+      id: "executive-functions",
+      keywords: ["תפקודים", "ניהוליים", "זיכרון", "עבודה", "התנעה", "דחיינות", "תכנון", "תעדוף", "ניהול", "זמן", "עיוורון", "ויסות", "בקרה", "ארגון"],
+      phrases: ["תפקודים ניהוליים", "זיכרון עבודה", "ניהול זמן", "עיוורון זמן", "בקרה עצמית"],
+      answer:
+        "תפקודים ניהוליים הם \"מגדל הפיקוח\" של המוח שאחראי על הוצאה לפועל של הלמידה. 6 המרכזיים שבהם:\n" +
+        "1. זיכרון עבודה (החזקת מידע בראש בזמן פעולה)\n" +
+        "2. התנעה ויוזמה (התגברות על \"חיכוך התנעה\" ודחיינות)\n" +
+        "3. תכנון ותעדוף (פירוק משימות והבחנה בין עיקר לטפל)\n" +
+        "4. ניהול זמן (התמודדות עם \"עיוורון זמן\")\n" +
+        "5. עיכוב תגובה וויסות רגשי\n" +
+        "6. בקרה עצמית וארגון (צמצום טעויות היסח דעת וארגון ציוד).",
+      sectionId: "adhd-ef",
+      sectionLabel: "לפירוט 6 התפקודים הניהוליים"
+    },
+    {
+      id: "strategies",
+      keywords: ["אסטרטגיות", "אסטרטגיה", "למידה", "פומודורו", "5", "דקות", "פירוק", "מיקרו", "צעדים", "צקליסט", "רשימות", "מפת", "חשיבה", "פיצוח", "אקטיבית", "body", "doubling", "הסחות", "להתרכז", "איך", "ללמוד"],
+      phrases: ["אסטרטגיות למידה", "כלל 5 הדקות", "פירוק משימות", "פיצוח שאלה", "למידה אקטיבית", "איך להתרכז"],
+      answer:
+        "אסטרטגיות למידה יעילות במיוחד ל-ADHD ולקשיי תפקודים ניהוליים:\n" +
+        "• לקשב והתנעה: כלל 5 הדקות (לשבור דחיינות), פומודורו קצר (15–25 דקות + הפסקת תנועה), Body Doubling (למידה ליד אדם נוסף) וטלפון בחדר אחר.\n" +
+        "• לתכנון וארגון: פירוק למיקרו-צעדים (Chunking), החצנת זיכרון (Checklists ולוח חזותי) ומפת חשיבה קצרה לפני כתיבה.\n" +
+        "• ללמידה ומבחנים: למידה אקטיבית (הסבר בקול רם, כרטיסיות שליפה), פיצוח שאלה במרקר ומספור סעיפים, וצ'קליסט בקרה ב-5 הדקות האחרונות.",
+      sectionId: "adhd-ef",
+      sectionLabel: "לטאב אסטרטגיות הלמידה המותאמות"
+    },
+    {
+      id: "dyslexia",
+      keywords: ["דיסלקציה", "דיסלקסיה", "קריאה", "פענוח", "פונולוגית", "הבנת", "הנקרא"],
+      phrases: ["מהי דיסלקציה", "קושי בקריאה"],
+      answer:
+        "דיסלקציה היא לקות ספציפית בקריאה (השכיחה ביותר — כ-80% מלקויות הלמידה). מקורה בקושי בעיבוד צלילי השפה (מודעות פונולוגית) ובקישור מהיר בין אותיות לצלילים. כשהאנרגיה מושקעת בפענוח הטכני, נפגעת השטף והבנת הנקרא — אף שהבנה משמיעה לרוב תקינה ואף גבוהה.",
+      sectionId: "types",
+      sectionLabel: "למידע המלא על דיסלקציה"
+    },
+    {
+      id: "dysgraphia",
+      keywords: ["דיסגרפיה", "כתיבה", "כתב", "יד", "איות", "הבעה", "בכתב", "גרפומוטורי"],
+      phrases: ["מהי דיסגרפיה", "קושי בכתיבה"],
+      answer:
+        "דיסגרפיה היא לקות ספציפית בכתיבה שיכולה להתבטא במישור הגרפומוטורי (כתיבה איטית, מאומצת או לא קריאה), במישור האורתוגרפי (שגיאות כתיב עקביות) או בהבעה בכתב (ארגון רעיונות לפסקאות). דרכי עקיפה יעילות כוללות הקלדה, הכתבה קולית ומפות חשיבה.",
+      sectionId: "types",
+      sectionLabel: "למידע המלא על דיסגרפיה"
+    },
+    {
+      id: "dyscalculia",
+      keywords: ["דיסקלקוליה", "חשבון", "מתמטיקה", "מספרים", "כפל", "לוח", "חישוב", "כמויות"],
+      phrases: ["מהי דיסקלקוליה", "קושי בחשבון", "קושי במתמטיקה"],
+      answer:
+        "דיסקלקוליה היא לקות ספציפית בחשבון המתבטאת בקושי ב\"תחושת מספר\" ואומדן כמויות, בזכירת עובדות חשבוניות (כמו לוח הכפל) ובביצוע רצף חישובים. מסייעים במיוחד המחשה חזותית ורב-חושית, קישור לחיי היומיום, מחשבון, הפחתת לחץ זמן ובמקרים חמורים ונדירים — המרת מתמטיקה במקצוע מדעי.",
+      sectionId: "types",
+      sectionLabel: "למידע המלא על דיסקלקוליה"
+    },
+    {
+      id: "emotions",
+      keywords: ["רגשי", "רגשית", "תסכול", "דימוי", "עצמי", "חרדה", "הימנעות", "בטחון", "ביטחון", "כאבי", "בטן", "דיכאון", "עצלן"],
+      phrases: ["ההיבט הרגשי", "מעגל התסכול", "דימוי עצמי"],
+      answer:
+        "לקות למידה משפיעה עמוקות גם על העולם הרגשי: מאמץ גבוה לצד תוצאות מאכזבות עלול ליצור \"מעגל תסכול\" — פגיעה בדימוי העצמי, חרדה ממבחנים והימנעות (שלעיתים מתפרשת בטעות כעצלנות). שבירת המעגל מתחילה בהסבר מותאם-גיל, הפרדה בין יכולת ללקות, והענקת כלים להצלחה.",
+      sectionId: "emotions",
+      sectionLabel: "למקטע ההיבט הרגשי"
+    },
+    {
+      id: "signs",
+      keywords: ["סימנים", "זיהוי", "גן", "יסודי", "חטיבה", "תיכון", "מבוגרים", "גיל", "לזהות"],
+      phrases: ["סימני זיהוי", "סימנים לפי גיל", "איך מזהים"],
+      answer:
+        "סימני זיהוי משתנים לפי גיל: בגן חובה וא'–ב' — קושי בחריזה, קישור אות-צליל והימנעות מאותיות; ביסודי (ג'–ו') — קריאה איטית, שגיאות כתיב עקביות, קושי בלוח הכפל ושיעורי בית ממושכים; בחט\"ב/תיכון — פער חד בין הבנה בעל-פה לציונים בכתב ועומס סיכום; ובמבוגרים — עייפות מקריאה וקושי בהתארגנות.",
+      sectionId: "signs",
+      sectionLabel: "לסימני זיהוי לפי קבוצת גיל"
+    },
+    {
+      id: "tools",
+      keywords: ["הורים", "הורה", "מורים", "מורה", "כיתה", "בית", "כלים", "טיפים", "לעזור", "איך"],
+      phrases: ["כלים להורים", "כלים למורים", "איך לעזור"],
+      answer:
+        "המדריך כולל כלים מעשיים לפי קהל יעד:\n" +
+        "• להורים: שיח מבוסס חמלה והפרדה בין הילד לקושי, שגרת שיעורי בית רגועה ושמירה על תחום חוזק.\n" +
+        "• למורים: הוראות קצרות וממוספרות, שמירה על כבוד התלמיד (לא לקרוא בקול בהפתעה) והפרדה בין תוכן לצורה.\n" +
+        "• ללומדים: סנגור עצמי, טכנולוגיה מסייעת, למידה אקטיבית במקטעים וניצול מרכזי תמיכה.",
+      sectionId: "tools",
+      sectionLabel: "למקטע הכלים המעשיים"
+    },
+    {
+      id: "hereditary",
+      keywords: ["תורשה", "גנטי", "גנטיקה", "עובר", "תורשתי", "משפחה"],
+      phrases: ["עוברת בתורשה", "מרכיב גנטי"],
+      answer:
+        "כן, ללקויות למידה ולהפרעת קשב יש מרכיב גנטי-תורשתי משמעותי. אם להורה או לאח יש לקות למידה או ADHD, הסיכוי אצל הילד גבוה יותר — וזו דווקא הזדמנות לזיהוי מוקדם ולחיבור רגשי מעצים.",
+      sectionId: "faq",
+      sectionLabel: "לשאלות הנפוצות"
+    }
+  ];
+
+  function normalizeHe(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[\u0591-\u05C7]/g, "")
+      .replace(/["'״׳.,?!:;()\-–—/\\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function tokenizeHe(text) {
+    const norm = normalizeHe(text);
+    if (!norm) return [];
+    const tokens = [];
+    norm.split(" ").forEach((word) => {
+      if (word.length < 2) return;
+      tokens.push(word);
+      if (word.length > 3 && /^[הובלמכש]/.test(word)) {
+        tokens.push(word.slice(1));
+      }
+      if (word.length > 4 && /^(וה|וב|ול|ומ|שה|שב|של|מה|לה|בה|כשה)/.test(word)) {
+        tokens.push(word.slice(2));
+      }
+    });
+    return Array.from(new Set(tokens));
+  }
+
+  function searchDomFallback(tokens) {
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    let best = null;
+
+    sections.forEach((sec) => {
+      const id = sec.getAttribute("id");
+      if (!id || id === "comments") return;
+      const heading = sec.querySelector("h2")?.textContent?.trim() || "מידע באתר";
+      const paragraphs = Array.from(sec.querySelectorAll("p, li, .acc-chip span, .faq-body p"));
+
+      paragraphs.forEach((el) => {
+        const text = el.textContent.trim();
+        if (text.length < 25) return;
+        const normText = normalizeHe(text);
+        let score = 0;
+        tokens.forEach((tok) => {
+          if (tok.length >= 3 && normText.includes(tok)) score += 2;
+        });
+        if (score > 0 && (!best || score > best.score)) {
+          best = { score, text, sectionId: id, sectionLabel: `מעבר למקטע: ${heading}` };
+        }
+      });
+    });
+
+    if (best && best.score >= 4) {
+      return {
+        answer: `מתוך המדריך באתר:\n${best.text}`,
+        sectionId: best.sectionId,
+        sectionLabel: best.sectionLabel
+      };
+    }
+    return null;
+  }
+
+  function findAnswer(query) {
+    const normQuery = normalizeHe(query);
+    const tokens = tokenizeHe(query);
+
+    let bestEntry = null;
+    let bestScore = 0;
+
+    kb.forEach((entry) => {
+      let score = 0;
+      (entry.phrases || []).forEach((phrase) => {
+        if (normQuery.includes(normalizeHe(phrase))) score += 6;
+      });
+      (entry.keywords || []).forEach((kw) => {
+        const nkw = normalizeHe(kw);
+        if (tokens.includes(nkw)) {
+          score += 3;
+        } else if (nkw.length >= 4 && tokens.some((t) => t.includes(nkw) || nkw.includes(t))) {
+          score += 1.5;
+        }
+      });
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestEntry = entry;
+      }
+    });
+
+    if (bestEntry && bestScore >= 3) {
+      return bestEntry;
+    }
+
+    const domMatch = searchDomFallback(tokens);
+    if (domMatch) return domMatch;
+
+    return {
+      answer:
+        "לא מצאתי תשובה מדויקת לשאלה הזו במדריך. נסו לנסח עם מילות מפתח כמו: התאמות בגרות, מלקויות ללמידה, ועדה מחוזית, ADHD, תפקודים ניהוליים, אסטרטגיות למידה, דיסלקציה או אבחון פסיכודידקטי — או השאירו שאלה במקטע התגובות למטה.",
+      sectionId: "comments",
+      sectionLabel: "מעבר למקטע התגובות והשאלות"
+    };
+  }
+
+  function appendMessage(sender, text, linkData) {
+    const bubble = document.createElement("div");
+    bubble.className = `bot-msg bot-msg-${sender}`;
+
+    const textEl = document.createElement("div");
+    textEl.className = "bot-msg-text";
+    textEl.textContent = text;
+    bubble.appendChild(textEl);
+
+    if (linkData && linkData.sectionId) {
+      const link = document.createElement("a");
+      link.className = "bot-jump-link";
+      link.href = `#${linkData.sectionId}`;
+      link.textContent = `← ${linkData.sectionLabel}`;
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 680) {
+          closeBot();
+        }
+      });
+      bubble.appendChild(link);
+    }
+
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function handleQuestion(rawQuestion) {
+    const q = rawQuestion.trim();
+    if (!q) return;
+
+    appendMessage("user", q);
+    input.value = "";
+
+    const reply = findAnswer(q);
+    window.setTimeout(() => {
+      appendMessage("bot", reply.answer, reply);
+    }, 150);
+  }
+
+  function openBot() {
+    panel.removeAttribute("hidden");
+    launcher.setAttribute("aria-expanded", "true");
+    input.focus();
+  }
+
+  function closeBot() {
+    panel.setAttribute("hidden", "");
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
+  }
+
+  launcher.addEventListener("click", () => {
+    if (panel.hasAttribute("hidden")) {
+      openBot();
+    } else {
+      closeBot();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeBot);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hasAttribute("hidden")) {
+      closeBot();
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    handleQuestion(input.value);
+  });
+
+  if (suggestions) {
+    suggestions.querySelectorAll(".bot-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        handleQuestion(chip.dataset.q || chip.textContent);
+      });
+    });
+  }
+
+  appendMessage(
+    "bot",
+    "שלום! אני עוזר המדריך. אפשר לשאול אותי במיידי על התאמות משרד החינוך, תוכנית מלקויות ללמידה, הפרעות קשב (ADHD), תפקודים ניהוליים, אסטרטגיות למידה או אבחונים."
+  );
+}
+
 
