@@ -672,6 +672,82 @@ body.theme-contrast .site-header {
   margin-bottom: 0;
 }
 
+/* Curated Official Video Links */
+.video-links-box {
+  margin-top: 32px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.video-links-header h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.video-links-header p {
+  margin-bottom: 20px;
+  font-size: 0.96rem;
+}
+
+.video-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.video-source {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.video-card strong {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.video-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.video-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-sage);
+}
+
 /* ==========================================================================
    Section 2: Types Interactive Tabs
    ========================================================================== */
@@ -2298,6 +2374,7 @@ body.theme-contrast .site-header {
   .chips-grid-2,
   .criteria-grid,
   .form-row,
+  .video-links-grid,
   .journey-steps {
     grid-template-columns: 1fr;
   }
