@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>להבין לקויות למידה | מדריך פסיכוחינוכי להורים, מורים ולומדים</title>
+  <meta name="description" content="מדריך פסיכוחינוכי נגיש ומבוסס-ידע על לקויות למידה: דיסלקציה, דיסגרפיה, דיסקלקוליה, ההיבט הרגשי, סימני זיהוי לפי גיל, אבחון, התאמות וכלים מעשיים.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+  <!-- Reading Ruler (optional accessibility helper) -->
+  <div id="reading-ruler" class="reading-ruler" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="דף הבית - להבין לקויות למידה">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"/>
+            <path d="M18 9C13.5 9 10 12.2 10 16.5C10 19.3 11.6 21.7 14 23V25.5C14 26.3 14.7 27 15.5 27H20.5C21.3 27 22 26.3 22 25.5V23C24.4 21.7 26 19.3 26 16.5C26 12.2 22.5 9 18 9Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 21C16.2 19.8 19.8 19.8 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 13V16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14.5 15.5L16.5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21.5 15.5L19.5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>להבין לקויות למידה</strong>
+          <small>מרכז מידע פסיכוחינוכי</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <ul class="nav-list">
+          <li><a href="#what-is">מהי לקות למידה</a></li>
+          <li><a href="#types">סוגים עיקריים</a></li>
+          <li><a href="#emotions">ההיבט הרגשי</a></li>
+          <li><a href="#signs">סימנים לפי גיל</a></li>
+          <li><a href="#myths">מיתוסים ועובדות</a></li>
+          <li><a href="#tools">כלים מעשיים</a></li>
+          <li><a href="#assessment">אבחון והתאמות</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-a11y-toggle" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-bar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M5 9h14"/>
+            <path d="M12 9v11"/>
+            <path d="M8 20l4-6 4 6"/>
+          </svg>
+          <span>נוחות קריאה</span>
+        </button>
+        <button type="button" class="btn-menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="פתח תפריט ניווט">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Built-in Reading Comfort & Dyslexia-Friendly Toolbar -->
+    <div class="a11y-bar" id="a11y-bar" hidden>
+      <div class="container a11y-bar-inner">
+        <div class="a11y-label">
+          <strong>התאמת חוויית הקריאה:</strong>
+          <span>כלים להפחתת עומס חזותי ולקריאה נוחה</span>
+        </div>
+        <div class="a11y-controls" role="group" aria-label="כלי נגישות לקריאה">
+          <div class="a11y-group">
+            <button type="button" class="a11y-btn" id="font-decrease" aria-label="הקטן גופן">א-</button>
+            <span class="a11y-value" id="font-size-label">100%</span>
+            <button type="button" class="a11y-btn" id="font-increase" aria-label="הגדל גופן">א+</button>
+          </div>
+          <button type="button" class="a11y-btn" id="toggle-spacing" aria-pressed="false">ריווח מוגבר</button>
+          <button type="button" class="a11y-btn" id="toggle-ruler" aria-pressed="false">סרגל קריאה</button>
+          <button type="button" class="a11y-btn" id="toggle-theme" aria-pressed="false">רקע רך / ניגודיות</button>
+          <button type="button" class="a11y-btn a11y-reset" id="a11y-reset">איפוס</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">מדריך פסיכוחינוכי מבוסס-ידע</div>
+          <h1>לקות למידה היא <span class="highlight">דרך אחרת לעבד מידע</span> — לא מדד ליכולת או למאמץ</h1>
+          <p class="hero-lead">
+            כאשר מבינים מה באמת קורה מאחורי הקושי בקריאה, בכתיבה או בחשבון, האשמה והתסכול מפנים מקום לבהירות, לחמלה ולכלים שמאפשרים לכל לומד לממש את הפוטנציאל שלו.
+          </p>
+          <div class="hero-cta">
+            <a href="#what-is" class="btn btn-primary">להתחיל להבין</a>
+            <a href="#tools" class="btn btn-secondary">כלים להורים, מורים ולומדים</a>
+          </div>
+          <div class="hero-pillars" aria-label="עקרונות מפתח">
+            <div class="pillar">
+              <span class="pillar-num">5%–15%</span>
+              <span class="pillar-desc">מתלמידי בית הספר מתמודדים עם לקות למידה ספציפית</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">נוירו-התפתחותית</span>
+              <span class="pillar-desc">מקור מוחי-קוגניטיבי, ללא קשר לרמת משכל נמוכה</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">ניתנת לקידום</span>
+              <span class="pillar-desc">הוראה מותאמת והתאמות יוצרות שינוי משמעותי</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card">
+            <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+              <!-- Soft organic background shapes -->
+              <circle cx="215" cy="175" r="138" fill="#E8F1F2"/>
+              <circle cx="315" cy="95" r="46" fill="#FBE8DC"/>
+              <circle cx="95" cy="265" r="36" fill="#E3EFE8"/>
+
+              <!-- Neural pathways / different routes arriving at the same glowing star -->
+              <path d="M68 250C115 250 120 185 170 185C220 185 225 120 285 120C315 120 332 135 345 148" stroke="#1B4965" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0"/>
+              <path d="M68 210C110 210 132 125 190 135C240 144 252 215 305 188C325 178 338 164 348 152" stroke="#3E7C67" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 8"/>
+              <path d="M78 282C138 282 162 240 212 240C262 240 288 215 346 155" stroke="#D97742" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Nodes along pathways -->
+              <circle cx="68" cy="250" r="9" fill="#1B4965"/>
+              <circle cx="68" cy="210" r="8" fill="#3E7C67"/>
+              <circle cx="78" cy="282" r="8" fill="#D97742"/>
+
+              <circle cx="170" cy="185" r="7" fill="#FFFFFF" stroke="#1B4965" stroke-width="3"/>
+              <circle cx="190" cy="135" r="7" fill="#FFFFFF" stroke="#3E7C67" stroke-width="3"/>
+              <circle cx="212" cy="240" r="7" fill="#FFFFFF" stroke="#D97742" stroke-width="3"/>
+
+              <!-- Destination / Potential node -->
+              <circle cx="348" cy="152" r="24" fill="#FFFFFF" stroke="#1B4965" stroke-width="3"/>
+              <path d="M348 139L351.8 147.2L360.8 148.2L354.1 154.3L355.9 163.2L348 158.7L340.1 163.2L341.9 154.3L335.2 148.2L344.2 147.2L348 139Z" fill="#E9A84C"/>
+
+              <!-- Subtle card badges -->
+              <rect x="44" y="64" width="132" height="44" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+              <circle cx="154" cy="86" r="10" fill="#E3EFE8"/>
+              <path d="M150 86L153 89L158 83" stroke="#3E7C67" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="64" y="79" width="70" height="6" rx="3" fill="#1B4965" fill-opacity="0.75"/>
+              <rect x="86" y="91" width="48" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.6"/>
+
+              <rect x="218" y="270" width="154" height="44" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+              <circle cx="350" cy="292" r="10" fill="#FBE8DC"/>
+              <circle cx="350" cy="292" r="4" fill="#D97742"/>
+              <rect x="236" y="285" width="94" height="6" rx="3" fill="#1B4965" fill-opacity="0.75"/>
+              <rect x="266" y="297" width="64" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.6"/>
+
+              <defs>
+                <filter id="shadow" x="34" y="56" width="348" height="270" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B4965" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+            </svg>
+            <p class="visual-caption">
+              מסלולי למידה שונים יכולים להגיע לאותם הישגים — כשמספקים את המפה והכלים הנכונים.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: What is a Learning Disability? -->
+    <section class="section" id="what-is">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">הבסיס הפסיכוחינוכי</span>
+          <h2>מהי בעצם לקות למידה ספציפית?</h2>
+          <p class="section-intro">
+            על פי ספר האבחנות הפסיכיאטרי העדכני (DSM-5) והפסיכולוגיה החינוכית, <strong>הפרעת למידה ספציפית (Specific Learning Disorder)</strong> היא הפרעה נוירו-התפתחותית בעלת בסיס ביולוגי, המשפיעה על האופן שבו המוח קולט, מעבד, שומר או מפיק מידע אקדמי בסיסי — בעיקר בקריאה, בכתיבה או בחשבון.
+          </p>
+        </div>
+
+        <div class="info-grid-3">
+          <article class="info-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.3 6 .4.3.7.8.7 1.3V18h6v-1.7c0-.5.3-1 .7-1.3A7 7 0 0 0 12 2z"/>
+                <path d="M9 21h6"/>
+              </svg>
+            </div>
+            <h3>פער בין פוטנציאל לביצוע</h3>
+            <p>
+              אנשים עם לקות למידה הם בעלי יכולת שכלית תקינה ואף גבוהה. הקושי הוא <strong>ספציפי</strong> למיומנויות מסוימות, ולכן נוצר פעמים רבות פער מתסכל בין הידע וההבנה שלהם לבין הביצוע במבחן או על הדף.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon icon-sage" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <h3>קושי מתמשך ולא חולף מאליו</h3>
+            <p>
+              לא מדובר ב"פיגור זמני בחומר" או בחוסר תרגול. לקות למידה מתמשכת לאורך החיים (לפחות 6 חודשים של קושי עיקש למרות התערבות ממוקדת), אך אסטרטגיות מפצות והוראה מותאמת משנות את התפקוד מהקצה אל הקצה.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>מה אינו לקות למידה?</h3>
+            <p>
+              לקות למידה אינה נובעת ממוגבלות שכלית, מבעיות ראייה או שמיעה שלא טופלו, מהוראה לקויה, ממעבר לשפה חדשה או מקושי רגשי זמני — אם כי כל אלה חשובים לבדיקה מקדימה בתהליך האבחון.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout-box">
+          <div class="callout-badge">חשוב להבחין</div>
+          <div class="callout-content">
+            <h3>לקות למידה מול הפרעת קשב וריכוז (ADHD)</h3>
+            <p>
+              <strong>ADHD אינה מוגדרת כלקות למידה</strong>, אלא כהפרעה בתפקודים ניהוליים ובוויסות הקשב, הפעילות והאימפולסיביות. עם זאת, יש ביניהן <strong>תחלואה נלווית (קומורבידיות) גבוהה מאוד</strong> — כ-30% עד 50% מהמתמודדים עם לקות למידה מתמודדים גם עם הפרעת קשב, ולהפך. הבחנה מדויקת באבחון מבטיחה טיפול שמתאים בדיוק למקור הקושי.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Main Types of Learning Disabilities -->
+    <section class="section section-alt" id="types">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">היכרות מעמיקה</span>
+          <h2>הסוגים העיקריים של לקויות למידה</h2>
+          <p class="section-intro">
+            בחרו תחום כדי להכיר את המאפיינים המרכזיים, כיצד הקושי נראה בחיי היומיום, ומהן נקודות החוזק הנפוצות שלעיתים מלוות אותו.
+          </p>
+        </div>
+
+        <div class="tabs-wrapper" data-tabs="types">
+          <div class="tabs-nav" role="tablist" aria-label="סוגי לקויות למידה">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-dyslexia" id="tab-dyslexia">
+              <span class="tab-title">דיסלקציה</span>
+              <span class="tab-sub">לקות בקריאה</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-dysgraphia" id="tab-dysgraphia">
+              <span class="tab-title">דיסגרפיה</span>
+              <span class="tab-sub">לקות בכתיבה</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-dyscalculia" id="tab-dyscalculia">
+              <span class="tab-title">דיסקלקוליה</span>
+              <span class="tab-sub">לקות בחשבון</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-related" id="tab-related">
+              <span class="tab-title">קשיים נלווים</span>
+              <span class="tab-sub">תפקודים ניהוליים ושפה</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Dyslexia -->
+          <div class="tab-panel active" role="tabpanel" id="panel-dyslexia" aria-labelledby="tab-dyslexia">
+            <div class="type-layout">
+              <div class="type-overview">
+                <span class="type-tag">השכיחה ביותר (~80% מלקויות הלמידה)</span>
+                <h3>דיסלקציה — לקות ספציפית בקריאה</h3>
+                <p>
+                  קושי נוירו-התפתחותי בעיבוד צלילי השפה (מודעות פונולוגית) ובקישור המהיר בין אותיות לצלילים. הקריאה דורשת משאבים קוגניטיביים רבים, כך שהלומד משקיע את רוב האנרגיה ב<strong>פענוח הטכני</strong> ונותר לו פחות "רוחב פס" להבנת המשמעות.
+                </p>
+                <div class="metaphor-box">
+                  <strong>איך זה מרגיש מבפנים?</strong>
+                  <p>כמו לקרוא טקסט ארוך בשפה שלמדתם רק חלקית, תוך כדי שכולם מסביב כבר סיימו את הדף ועברו לשאלות.</p>
+                </div>
+              </div>
+              <div class="type-details">
+                <div class="detail-block">
+                  <h4>מאפיינים נפוצים</h4>
+                  <ul class="check-list">
+                    <li>קריאה איטית, מהוססת או לא מדויקת (דילוג על מילים, ניחוש לפי הקשר).</li>
+                    <li>קושי בקריאת מילים חדשות, ארוכות או לא מוכרות.</li>
+                    <li>הבנת הנקרא טובה משמעותית כאשר מקריאים את הטקסט בקול.</li>
+                    <li>קושי ניכר ברכישת שפה זרה (בעיקר אנגלית) ובאיות מדויק.</li>
+                    <li>עייפות מהירה בזמן קריאה ממושכת או הימנעות מקריאה בקול בכיתה.</li>
+                  </ul>
+                </div>
+                <div class="detail-block strength-block">
+                  <h4>חוזקות שכיחות שנצפות לצד הקושי</h4>
+                  <p>חשיבה יצירתית והוליסטית ("ראיית התמונה הגדולה"), פתרון בעיות מחוץ לקופסה, יכולת הבעה בעל-פה עשירה, ורגישות גבוהה להקשרים בין-אישיים וסיפוריים.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Dysgraphia -->
+          <div class="tab-panel" role="tabpanel" id="panel-dysgraphia" aria-labelledby="tab-dysgraphia" hidden>
+            <div class="type-layout">
+              <div class="type-overview">
+                <span class="type-tag">כתיבה טכנית והבעה בכתב</span>
+                <h3>דיסגרפיה — לקות ספציפית בכתיבה</h3>
+                <p>
+                  קושי בתהליכי הכתיבה שיכול להתבטא במישור ה<strong>גרפומוטורי</strong> (עיצוב אותיות, שטף ומאמץ פיזי באחיזת העט), במישור ה<strong>אורתוגרפי</strong> (שגיאות כתיב עקביות), או במישור ה<strong>הבעה בכתב</strong> (ארגון רעיונות לפסקאות ברורות).
+                </p>
+                <div class="metaphor-box">
+                  <strong>איך זה מרגיש מבפנים?</strong>
+                  <p>הרעיונות בראש רצים מהר ובהיר, אבל היד והנייר יוצרים "צוואר בקבוק" שגורם לחצי מהמחשבות ללכת לאיבוד בדרך.</p>
+                </div>
+              </div>
+              <div class="type-details">
+                <div class="detail-block">
+                  <h4>מאפיינים נפוצים</h4>
+                  <ul class="check-list">
+                    <li>פער בולט בין תשובות עשירות בעל-פה לבין תשובות קצרות ודלות בכתב.</li>
+                    <li>כתיבה איטית מאוד, לחץ חזק על העט או כאב ועייפות ביד.</li>
+                    <li>שגיאות כתיב רבות, חוסר עקביות ברווחים בין מילים ובשמירה על שורות.</li>
+                    <li>קושי להעתיק מהלוח או לסכם שיעור תוך כדי הקשבה.</li>
+                    <li>קושי בארגון משפטים, פיסוק ומבנה פסקה, גם כשהחומר מובן היטב.</li>
+                  </ul>
+                </div>
+                <div class="detail-block strength-block">
+                  <h4>דרכי עקיפה יעילות</h4>
+                  <p>הקלדה במחשב, שימוש בכלים להכתבה קולית (Speech-to-Text), מפות חשיבה לתכנון לפני הכתיבה, והיבחנות בעל-פה משחררות את הלומד להפגין את הידע האמיתי שלו.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Dyscalculia -->
+          <div class="tab-panel" role="tabpanel" id="panel-dyscalculia" aria-labelledby="tab-dyscalculia" hidden>
+            <div class="type-layout">
+              <div class="type-overview">
+                <span class="type-tag">תפיסה כמותית וחישוב</span>
+                <h3>דיסקלקוליה — לקות ספציפית בחשבון</h3>
+                <p>
+                  קושי עקבי בהבנת מושגים מספריים וכמותיים ("תחושת מספר"), בזכירה אוטומטית של עובדות חשבוניות (כמו לוח הכפל) ובביצוע רצף של פעולות חישוב או פתרון בעיות מתמטיות.
+                </p>
+                <div class="metaphor-box">
+                  <strong>איך זה מרגיש מבפנים?</strong>
+                  <p>מספרים מרגישים כמו סמלים שרירותיים ללא "משקל" אינטואיטיבי — ולכן כל תרגיל פשוט מרגיש כמו להמציא מחדש את השיטה.</p>
+                </div>
+              </div>
+              <div class="type-details">
+                <div class="detail-block">
+                  <h4>מאפיינים נפוצים</h4>
+                  <ul class="check-list">
+                    <li>קושי באומדן כמויות, בהשוואת גדלים ובמיקום מספרים על ציר המספרים.</li>
+                    <li>הסתמכות ממושכת על ספירה באצבעות גם בגילאים בוגרים יותר.</li>
+                    <li>קושי בזכירת לוח הכפל, ערך המקום (אחדות/עשרות/מאות) וסימני פעולות.</li>
+                    <li>בלבול במושגי זמן (קריאת שעון אנלוגי, הערכת משך זמן), כסף ועודף, או כיוונים.</li>
+                    <li>חרדת מתמטיקה גבוהה שמופיעה לעיתים קרובות בעקבות חוויות כישלון חוזרות.</li>
+                  </ul>
+                </div>
+                <div class="detail-block strength-block">
+                  <h4>מה מסייע במיוחד?</h4>
+                  <p>למידה רב-חושית והמחשה חזותית (לבנים, צבעים, תרשימים), קישור למצבים יומיומיים אמיתיים, שימוש במחשבון ובדף נוסחאות, והפחתת לחץ זמן במבחנים.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Related Profiles -->
+          <div class="tab-panel" role="tabpanel" id="panel-related" aria-labelledby="tab-related" hidden>
+            <div class="type-layout">
+              <div class="type-overview">
+                <span class="type-tag">התמונה הרחבה של הלמידה</span>
+                <h3>מנגנונים קוגניטיביים נלווים</h3>
+                <p>
+                  למידה אקדמית נשענת לא רק על קריאה, כתיבה וחשבון, אלא גם על תשתית של תפקודים קוגניטיביים. קושי באחד מאלה עלול להחמיר לקות למידה או להתחזות אליה.
+                </p>
+                <div class="metaphor-box">
+                  <strong>מבט מערכתי</strong>
+                  <p>הבנת "מערכת ההפעלה" של הלומד — הזיכרון, הקצב והארגון — מאפשרת להתאים את הסביבה ולא רק לתקן סימפטומים.</p>
+                </div>
+              </div>
+              <div class="type-details">
+                <div class="detail-block">
+                  <h4>גורמים מרכזיים נוספים</h4>
+                  <ul class="check-list">
+                    <li><strong>זיכרון עבודה (Working Memory):</strong> "שולחן העבודה" המנטלי שמחזיק מידע לכמה שניות בזמן פתרון משימה. כשהוא עמוס, הוראות מרובות שלבים נשכחות.</li>
+                    <li><strong>מהירות עיבוד (Processing Speed):</strong> הקצב שבו המוח קולט ומגיב למידע. קצב איטי אינו מעיד על חשיבה פחות עמוקה — רק על צורך בזמן נוסף.</li>
+                    <li><strong>תפקודים ניהוליים:</strong> תכנון, התחלת משימה, ארגון תיק וזמן, מעבר בין משימות ובקרה עצמית.</li>
+                    <li><strong>עיבוד שפתי או חזותי-מרחבי:</strong> קשיים בשליפת מילים, הבנת הוראות מורכבות, או העתקת צורות וגאומטריה.</li>
+                  </ul>
+                </div>
+                <div class="detail-block strength-block">
+                  <h4>למה זה חשוב?</h4>
+                  <p>פירוק משימות לצעדים קטנים, רשימות בדיקה חזותיות (Checklists) וזמן עיבוד נדיב משפרים משמעותית את הביצועים ואת תחושת השליטה.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Emotional & Psychological Aspect -->
+    <section class="section" id="emotions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">הלב של הפסיכוחינוך</span>
+          <h2>העולם הרגשי של הלומד: מה שלא תמיד רואים במחברת</h2>
+          <p class="section-intro">
+            לקות למידה היא אף פעם לא רק עניין לימודי. כשילד, נער או בוגר מתאמץ מאוד ומקבל תוצאות שאינן משקפות את המאמץ, המחיר הרגשי עלול להיות כבד מהקושי הלימודי עצמו.
+          </p>
+        </div>
+
+        <div class="emotion-grid">
+          <div class="emotion-cycle">
+            <h3>מעגל התסכול — ואיך שוברים אותו</h3>
+            <ol class="cycle-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>מאמץ גבוה ותוצאה מאכזבת</strong>
+                  <p>הלומד משקיע כפול זמן, אך עדיין מקבל ציון נמוך או הערות על "חוסר השקעה".</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>פגיעה בדימוי העצמי ובמסוגלות</strong>
+                  <p>מתגבשת אמונה כואבת: "אני לא חכם", "משהו בי מקולקל", "ממילא לא אצליח".</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>מנגנוני הגנה והימנעות</strong>
+                  <p>הימנעות משיעורי בית, "ליצנות" בכיתה, התפרצויות כעס, או כאבי בטן וראש לפני מבחנים — לעיתים קל יותר להיראות "עצלן" מאשר "לא מסוגל".</p>
+                </div>
+              </li>
+              <li class="step-break">
+                <span class="step-num">✓</span>
+                <div>
+                  <strong>נקודת המפנה: פסיכוחינוך והכרה</strong>
+                  <p>מתן שם מדויק לקושי, הפרדה בין <em>האדם</em> לבין <em>הלקות</em>, ומתן כלים שמאפשרים לחוות הצלחה אמיתית — משקמים את האמון העצמי ואת המוטיבציה.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="emotion-cards">
+            <article class="empathy-card">
+              <h4>שפה שמעצימה במקום לתייג</h4>
+              <div class="say-compare">
+                <div class="say-avoid">
+                  <span class="badge-avoid">במקום לומר:</span>
+                  <p>"אם רק היית מתאמץ קצת יותר, היית מצליח."</p>
+                </div>
+                <div class="say-prefer">
+                  <span class="badge-prefer">נסו לומר:</span>
+                  <p>"אני רואה כמה המשימה הזו דורשת ממך מאמץ. בוא נבדוק איזו דרך תעזור למוח שלך לעבד אותה יותר בקלות."</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="empathy-card">
+              <h4>שיח פסיכוחינוכי מותאם גיל עם הילד</h4>
+              <p>
+                הסתרת האבחון אינה מגנה על הילד — ילדים מרגישים היטב שקשה להם, ובהיעדר הסבר הם ממציאים הסבר גרוע בהרבה ("אני טיפש"). הסבר פשוט, חם ומדויק כמו <em>"המוח שלך מעבד אותיות בדרך אחרת, ולכן נלמד אסטרטגיות שמתאימות בדיוק לו"</em> מביא הקלה עצומה.
+              </p>
+            </article>
+
+            <article class="empathy-card">
+              <h4>לטפח איים של הצלחה וחוזקות</h4>
+              <p>
+                ילד שמרגיש מתוסכל בחשבון או בקריאה זקוק למרחבים שבהם הוא מצליח וזורח — ספורט, מוזיקה, אמנות, בנייה, מנהיגות חברתית, מדעים או טיפול בבעלי חיים. תחושת מסוגלות בתחום אחד מקרינה על כל החיים.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Signs by Age -->
+    <section class="section section-alt" id="signs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">זיהוי מוקדם ומודעות</span>
+          <h2>סימנים שכדאי לשים אליהם לב לפי שלב התפתחותי</h2>
+          <p class="section-intro">
+            לקות למידה נראית אחרת בגן, ביסודי, בתיכון ובאקדמיה. בחרו את קבוצת הגיל כדי לראות אילו סימנים חוזרים מצדיקים בדיקה מקצועית.
+          </p>
+        </div>
+
+        <div class="age-filter" role="tablist" aria-label="סימנים לפי גיל">
+          <button type="button" class="age-btn active" role="tab" aria-selected="true" data-age="early">גן וכיתות א'–ב'</button>
+          <button type="button" class="age-btn" role="tab" aria-selected="false" data-age="elementary">יסודי (ג'–ו')</button>
+          <button type="button" class="age-btn" role="tab" aria-selected="false" data-age="teen">חטיבה ותיכון</button>
+          <button type="button" class="age-btn" role="tab" aria-selected="false" data-age="adult">סטודנטים ובוגרים</button>
+        </div>
+
+        <div class="signs-card" id="signs-display" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically by app.js, with initial fallback content for accessibility -->
+          <div class="signs-header">
+            <h3 id="signs-title">גן חובה וכיתות א'–ב' (גילאי 5–8)</h3>
+            <p id="signs-subtitle">שלב רכישת אבני היסוד של הקריאה, הכתיבה והמספרים.</p>
+          </div>
+          <ul class="signs-list" id="signs-list">
+            <li>קושי מתמשך בזיהוי חרוזים, פירוק מילים להברות או קישור בין שם האות לצליל שלה.</li>
+            <li>החלפה חוזרת של אותיות או ספרות דומות מעבר לשלב ההתחלתי המקובל.</li>
+            <li>קושי בזכירת סדר ימות השבוע, חודשים, או רצף מספרים בסיסי.</li>
+            <li>הימנעות ממשחקי אותיות, צביעה, גזירה או כתיבה, או אחיזת עיפרון מאומצת מאוד.</li>
+            <li>פער בולט בין סקרנות, שפה עשירה והבנה טובה לבין קושי משמעותי ברכישת הקריאה.</li>
+          </ul>
+          <div class="signs-note">
+            <strong>שימו לב:</strong> הופעת סימן אחד או שניים אינה מעידה בהכרח על לקות למידה. מה שמכוון להערכה מקצועית הוא <em>דפוס עקבי ומתמשך</em> של מספר קשיים לאורך חודשים, שפוגע בתפקוד או גובה מחיר רגשי גבוה.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Myths vs. Facts -->
+    <section class="section" id="myths">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">ניפוץ סטיגמות</span>
+          <h2>מיתוסים נפוצים מול עובדות מדעיות</h2>
+          <p class="section-intro">
+            לחצו על כל כרטיס כדי לגלות מה אומר המחקר הפסיכוחינוכי העדכני.
+          </p>
+        </div>
+
+        <div class="myths-grid">
+          <article class="myth-card">
+            <button type="button" class="myth-trigger" aria-expanded="false">
+              <span class="myth-badge">מיתוס נפוץ #1</span>
+              <h3>"לקות למידה פירושה אינטליגנציה נמוכה"</h3>
+              <span class="myth-action">לחצו לגלות את העובדה ←</span>
+            </button>
+            <div class="myth-answer" hidden>
+              <span class="fact-badge">העובדה</span>
+              <p>
+                <strong>לא נכון לחלוטין.</strong> ההגדרה המקצועית של לקות למידה מתייחסת לאנשים בעלי אינטליגנציה תקינה, גבוהה ואף מחוננת ("כפולי יוצאות" — Twice Exceptional). מדענים, יזמים, רופאים ואמנים רבים מתמודדים עם לקויות למידה.
+              </p>
+            </div>
+          </article>
+
+          <article class="myth-card">
+            <button type="button" class="myth-trigger" aria-expanded="false">
+              <span class="myth-badge">מיתוס נפוץ #2</span>
+              <h3>"דיסלקציה היא בעיה בראייה — לראות אותיות הפוך"</h3>
+              <span class="myth-action">לחצו לגלות את העובדה ←</span>
+            </button>
+            <div class="myth-answer" hidden>
+              <span class="fact-badge">העובדה</span>
+              <p>
+                <strong>לא נכון.</strong> דיסלקציה היא בראש ובראשונה לקות <strong>שפתית-פונולוגית</strong> בעיבוד צלילי הדיבור והקשר בינם לבין אותיות כתובות, ולא בעיה בעיניים. היפוך אותיות שכיח אצל ילדים צעירים רבים גם ללא דיסלקציה.
+              </p>
+            </div>
+          </article>
+
+          <article class="myth-card">
+            <button type="button" class="myth-trigger" aria-expanded="false">
+              <span class="myth-badge">מיתוס נפוץ #3</span>
+              <h3>"התאמות במבחנים הן 'הנחה' לא הוגנת"</h3>
+              <span class="myth-action">לחצו לגלות את העובדה ←</span>
+            </button>
+            <div class="myth-answer" hidden>
+              <span class="fact-badge">העובדה</span>
+              <p>
+                <strong>התאמות אינן מקלות על רמת הידע הנדרש — הן מנגישות את המדידה.</strong> ממש כפי שמשקפיים אינם נותנים יתרון לא הוגן אלא מאפשרים לראות את הלוח, תוספת זמן או הקראה מאפשרות למדוד את הידע של התלמיד ולא את מגבלת הלקות.
+              </p>
+            </div>
+          </article>
+
+          <article class="myth-card">
+            <button type="button" class="myth-trigger" aria-expanded="false">
+              <span class="myth-badge">מיתוס נפוץ #4</span>
+              <h3>"ילדים 'גדלים מזה' וזה עובר בגיל ההתבגרות"</h3>
+              <span class="myth-action">לחצו לגלות את העובדה ←</span>
+            </button>
+            <div class="myth-answer" hidden>
+              <span class="fact-badge">העובדה</span>
+              <p>
+                <strong>לקות למידה מלווה את האדם לאורך החיים</strong>, כי היא חלק מהארגון הנוירולוגי שלו. מה שמשתנה דרמטית עם הגיל וההתערבות הוא ארגז הכלים: לומדים מפתחים אסטרטגיות מפצות, נעזרים בטכנולוגיה ומגיעים לעצמאות מלאה.
+              </p>
+            </div>
+          </article>
+
+          <article class="myth-card">
+            <button type="button" class="myth-trigger" aria-expanded="false">
+              <span class="myth-badge">מיתוס נפוץ #5</span>
+              <h3>"יותר שיעורי בית ושינון יפתרו את הבעיה"</h3>
+              <span class="myth-action">לחצו לגלות את העובדה ←</span>
+            </button>
+            <div class="myth-answer" hidden>
+              <span class="fact-badge">העובדה</span>
+              <p>
+                <strong>כמות אינה מחליפה התאמה.</strong> תרגול חוזר בשיטה שלא עובדת למוח של הלומד רק מגביר עייפות, תסכול ושנאה ללמידה. הדרך היעילה היא <strong>הוראה מותאמת (מתקנת)</strong> המלמדת במפורש אסטרטגיות למידה מבוססות-מחקר.
+              </p>
+            </div>
+          </article>
+
+          <article class="myth-card">
+            <button type="button" class="myth-trigger" aria-expanded="false">
+              <span class="myth-badge">מיתוס נפוץ #6</span>
+              <h3>"אם לא אובחן ביסודי — כנראה שאין לקות למידה"</h3>
+              <span class="myth-action">לחצו לגלות את העובדה ←</span>
+            </button>
+            <div class="myth-answer" hidden>
+              <span class="fact-badge">העובדה</span>
+              <p>
+                <strong>תלמידים בעלי אינטליגנציה גבוהה "מפצים" לעיתים שנים רבות</strong> באמצעות זיכרון והבנה כללית. הקושי מתגלה פעמים רבות רק בתיכון או באוניברסיטה, כשהעומס, אורך הטקסטים והדרישה לעצמאות עולים בחדות.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Practical Tools by Audience -->
+    <section class="section section-alt" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">מה עושים מחר בבוקר?</span>
+          <h2>ארגז כלים מעשי לפי תפקיד</h2>
+          <p class="section-intro">
+            תמיכה אפקטיבית נוצרת כשההורים, הצוות החינוכי והלומד עצמו פועלים בשיתוף פעולה. בחרו את הכרטיסייה המתאימה לכם:
+          </p>
+        </div>
+
+        <div class="tabs-wrapper" data-tabs="audience">
+          <div class="audience-tabs" role="tablist" aria-label="כלים לפי קהל יעד">
+            <button type="button" class="audience-btn active" role="tab" aria-selected="true" aria-controls="aud-parents" id="tab-parents">
+              להורים ומשפחות
+            </button>
+            <button type="button" class="audience-btn" role="tab" aria-selected="false" aria-controls="aud-teachers" id="tab-teachers">
+              למורים וצוותי חינוך
+            </button>
+            <button type="button" class="audience-btn" role="tab" aria-selected="false" aria-controls="aud-learners" id="tab-learners">
+              למתבגרים, סטודנטים ובוגרים
+            </button>
+          </div>
+
+          <div class="tab-panel active" role="tabpanel" id="aud-parents" aria-labelledby="tab-parents">
+            <div class="tips-grid">
+              <article class="tip-card">
+                <span class="tip-num">01</span>
+                <h3>שמרו על הקשר לפני השיעורים</h3>
+                <p>שיעורי הבית אינם אמורים להפוך לזירת קרב יומיומית. אם הלמידה בבית פוגעת ביחסים, עדיף לקצר, לקחת הפסקה ולתאם עם המורה או להיעזר בהוראה מותאמת חיצונית.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">02</span>
+                <h3>שבחו מאמץ ואסטרטגיה, לא רק ציון</h3>
+                <p>התמקדו בתהליך: "שמתי לב שלא ויתרת וחילקת את המשימה לחלקים", "אהבתי שסימנת מילות מפתח במרקר". זה בונה חוסן ודפוס חשיבה מתפתח.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">03</span>
+                <h3>צרו שגרה ברורה וחזותית</h3>
+                <p>לוח זמנים חזותי, פינת למידה שקטה עם מינימום הסחות דעת, ושימוש בטיימר קצר (למשל 15 דקות למידה + 5 דקות תנועה) מפחיתים עומס וחרדה.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">04</span>
+                <h3>היו סנגורים פעילים ובשותפות עם בית הספר</h3>
+                <p>הגיעו לשיחות עם יועצת ומחנכת בגישה משתפת ("איך נעזור לו יחד?"), וודאו שההתאמות המומלצות באבחון אכן מיושמות בשגרה ולא רק במבחן.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="aud-teachers" aria-labelledby="tab-teachers" hidden>
+            <div class="tips-grid">
+              <article class="tip-card">
+                <span class="tip-num">01</span>
+                <h3>עיצוב אוניברסלי ללמידה (UDL)</h3>
+                <p>הציגו מידע במספר ערוצים: שילוב של הסבר בעל-פה, תרשים חזותי, הדגשת מילות מפתח וסיכום מובנה. מה שחיוני לתלמידים עם לקות למידה מועיל לכל הכיתה.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">02</span>
+                <h3>הוראות קצרות, מפורקות וכתובות</h3>
+                <p>הימנעו מרצף ארוך של הוראות בעל-פה בלבד. חלקו מטלות לצעדים ממוספרים, כתבו נקודות עוגן על הלוח, ובדקו הבנה באופן אישי ושקט.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">03</span>
+                <h3>שמרו על כבוד התלמיד בכיתה</h3>
+                <p>אל תבקשו מתלמיד עם קושי בקריאה לקרוא בקול מול הכיתה בהפתעה. אם תרצו לשתף אותו, תאמו מראש את הפסקה או את השאלה כך שיוכל להתכונן ולהצליח.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">04</span>
+                <h3>הפרידו בין תוכן לצורה</h3>
+                <p>במקצועות כמו היסטוריה, מדעים או תנ"ך, העריכו את ההבנה והחשיבה ולא את שגיאות הכתיב או כתב היד. העניקו משוב ממוקד ובונה שמתחיל בנקודת חוזק.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="aud-learners" aria-labelledby="tab-learners" hidden>
+            <div class="tips-grid">
+              <article class="tip-card">
+                <span class="tip-num">01</span>
+                <h3>הכירו את הפרופיל האישי שלכם</h3>
+                <p>קראו את סיכום האבחון (או שאלו את איש המקצוע להסביר אותו). כשמבינים בדיוק מה מקשה ומה עוזר לכם — קל הרבה יותר לבקש עזרה מדויקת (סנגור עצמי).</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">02</span>
+                <h3>אמצו טכנולוגיה מסייעת ללא בושה</h3>
+                <p>תוכנות הקראת טקסט, הקלטת הרצאות, הקלדה קולית, בודקי איות, מרקרים צבעוניים ומפות חשיבה דיגיטליות הם כלי עבודה חכמים של לומדים עצמאיים.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">03</span>
+                <h3>עבדו במקטעים קצרים ופעילים</h3>
+                <p>למידה אקטיבית (להסביר את החומר בקול לעצמכם, לצייר תרשים, לענות על שאלות קצרות) בשיטת פומודורו (20–25 דקות + הפסקה) יעילה בהרבה מקריאה פסיבית של שעות.</p>
+              </article>
+              <article class="tip-card">
+                <span class="tip-num">04</span>
+                <h3>נצלו את מרכזי התמיכה</h3>
+                <p>בכל מוסד אקדמי בישראל קיים מרכז תמיכה ונגישות לסטודנטים עם לקויות למידה, המציע התאמות, חונכות, סדנאות אסטרטגיות למידה וליווי רגשי — אל תהססו לפנות בתחילת הסמסטר.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Assessment, Accommodations & Rights in Israel -->
+    <section class="section" id="assessment">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">מהבנה לפעולה בישראל</span>
+          <h2>תהליך האבחון, סוגי אבחונים והתאמות בלמידה</h2>
+          <p class="section-intro">
+            מטרת האבחון אינה רק "לקבל הקלות" — אלא למפות את נקודות החוזק והקושי ולבנות תוכנית התערבות והוראה מותאמת שתקדם את הלומד באמת.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <div class="compare-header">
+              <span class="compare-tag">מיפוי לימודי-קוגניטיבי</span>
+              <h3>אבחון דידקטי</h3>
+            </div>
+            <p class="compare-desc">
+              מתמקד במיומנויות הלמידה (קריאה, כתיבה, הבנת הנקרא, חשבון, אנגלית) ובתפקודים קוגניטיביים הקשורים ללמידה (זיכרון, שפה, תפיסה חזותית).
+            </p>
+            <ul class="check-list">
+              <li><strong>מי מבצע?</strong> מאבחן/ת דידקטי/ת מוסמך/ת (בעל תואר שני או הכשרה מוכרת באבחון דידקטי).</li>
+              <li><strong>מתי מתאים?</strong> כשהקושי ממוקד בעיקר במיומנויות למידה ואין חשד משמעותי לקושי רגשי מורכב או צורך בהתאמות ברמה 3 (בגרויות).</li>
+              <li><strong>מה מקבלים?</strong> המלצות מפורטות להוראה מותאמת ולהתאמות בדרכי היבחנות (רמות 1–2).</li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-featured">
+            <div class="compare-header">
+              <span class="compare-tag">תמונה מלאה: קוגניטיבית, רגשית ולימודית</span>
+              <h3>אבחון פסיכודידקטי (משולב)</h3>
+            </div>
+            <p class="compare-desc">
+              כולל הן את החלק הדידקטי והן הערכה פסיכולוגית מקיפה: פרופיל יכולות אינטלקטואליות (משכל), תפקודים קוגניטיביים ומצב רגשי-התנהגותי.
+            </p>
+            <ul class="check-list">
+              <li><strong>מי מבצע?</strong> פסיכולוג/ית חינוכי/ת מומחה/ית (או בשיתוף מאבחן דידקטי).</li>
+              <li><strong>מתי מתאים?</strong> כשיש צורך בהבחנה מבדלת (למשל האם הקושי רגשי או לימודי), כשנדרשות התאמות משמעותיות בבגרויות (כגון מבחן מותאם או בעל-פה), או כשיש פערים משמעותיים בין יכולות.</li>
+              <li><strong>מה מקבלים?</strong> הבנה מעמיקה של המקור לקושי, המלצות טיפוליות/רגשיות, תוכנית לימודית והמלצות להתאמות בכל הרמות (לרבות ועדת התאמות במשרד החינוך).</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Common Accommodations -->
+        <div class="accommodations-box">
+          <h3>דוגמאות להתאמות נפוצות בלמידה ובבחינות</h3>
+          <p class="accommodations-sub">ההתאמות נקבעות באופן אישי על פי ממצאי האבחון ונהלי משרד החינוך או המוסד האקדמי:</p>
+          <div class="chips-grid">
+            <div class="acc-chip">
+              <strong>תוספת זמן (25%)</strong>
+              <span>מפצה על קצב קריאה, כתיבה או עיבוד איטי יותר</span>
+            </div>
+            <div class="acc-chip">
+              <strong>הקראת שאלון / השמעה</strong>
+              <span>עוקפת קושי בפענוח ומאפשרת למדוד הבנה וידע</span>
+            </div>
+            <div class="acc-chip">
+              <strong>התעלמות משגיאות כתיב</strong>
+              <span>מאפשרת להתמקד בתוכן וברעיונות במקצועות רבי-מלל</span>
+            </div>
+            <div class="acc-chip">
+              <strong>שכתוב או בחינה בעל-פה</strong>
+              <span>למתמודדים עם קושי חמור בהפקה בכתב (דיסגרפיה משמעותית)</span>
+            </div>
+            <div class="acc-chip">
+              <strong>דף נוסחאות מורחב / מחשבון</strong>
+              <span>מפחית עומס על זיכרון עבודה ושליפת עובדות במתמטיקה</span>
+            </div>
+            <div class="acc-chip">
+              <strong>הוראה מותאמת (מתקנת)</strong>
+              <span>הליבה של הקידום: רכישת אסטרטגיות קריאה, כתיבה ולמידה</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Journey Steps -->
+        <div class="journey-strip">
+          <h3>למי פונים כשעולה חשד ללקות למידה?</h3>
+          <div class="journey-steps">
+            <div class="j-step">
+              <span class="j-circle">1</span>
+              <strong>בדיקות ראשוניות</strong>
+              <p>שלילת קשיי ראייה ושמיעה (בדיקת עיניים ושמיעה בסיסית) ואיסוף דוגמאות עבודה מהכיתה ומהבית.</p>
+            </div>
+            <div class="j-step">
+              <span class="j-circle">2</span>
+              <strong>פנייה לצוות החינוכי</strong>
+              <p>שיחה עם המחנכת, היועצת החינוכית או הפסיכולוג החינוכי של בית הספר (השפ"ח — השירות הפסיכולוגי חינוכי ברשות המקומית).</p>
+            </div>
+            <div class="j-step">
+              <span class="j-circle">3</span>
+              <strong>אבחון והתערבות מוקדמת</strong>
+              <p>במידת הצורך — ביצוע אבחון אצל איש מקצוע מוסמך (באקדמיה ובבגרויות: יש לברר מראש אילו אבחונים מוכרים, כמו מת"ל לסטודנטים).</p>
+            </div>
+            <div class="j-step">
+              <span class="j-circle">4</span>
+              <strong>בניית תוכנית ומעקב</strong>
+              <p>שילוב של הוראה מותאמת, התאמות כיתתיות ותמיכה רגשית — תוך מעקב תקופתי אחר התקדמות הלומד ורווחתו.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-kicker">שאלות נפוצות</span>
+          <h2>שאלות שעולות אצל הורים, מורים ולומדים</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>מאיזה גיל ניתן לאבחן לקות למידה?</summary>
+            <div class="faq-body">
+              <p>
+                ניתן לזהות סימני סיכון מוקדמים כבר בגן חובה (כגון קשיים בשפה, במודעות פונולוגית או במוטוריקה עדינה) ולהתחיל בתמיכה מוקדמת מיד — מבלי לחכות לאבחון רשמי. אבחון רשמי של לקות למידה ספציפית מתבצע לרוב החל מאמצע או סוף כיתה ב', לאחר שהילד נחשף להוראה שיטתית של קריאה, כתיבה וחשבון.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>האם לקות למידה עוברת בתורשה?</summary>
+            <div class="faq-body">
+              <p>
+                כן, ללקויות למידה יש מרכיב גנטי-תורשתי משמעותי. אם לאחד ההורים או האחים יש לקות למידה (או קושי משמעותי בקריאה/חשבון בילדות), הסבירות שלילד תהיה לקות למידה גבוהה יותר. הידיעה הזו יכולה דווקא לסייע בזיהוי מוקדם ובחיבור רגשי חם ("גם לי היה קשה בקריאה — והנה איך שלמדתי להתגבר").
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>האם יש תרופה ללקות למידה?</summary>
+            <div class="faq-body">
+              <p>
+                לא. אין טיפול תרופתי ללקות למידה עצמה — המענה המרכזי הוא פדגוגי, אסטרטגי ורגשי (הוראה מותאמת, כלים מפצים והתאמות). כאשר יש <em>בנוסף</em> הפרעת קשב וריכוז (ADHD), רופא מומחה (נוירולוג או פסיכיאטר) עשוי להמליץ על טיפול בקשב, שמשפר את הפניות ללמידה אך אינו מחליף לימוד אסטרטגיות.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>איך סטודנטים באקדמיה מקבלים התאמות בישראל?</summary>
+            <div class="faq-body">
+              <p>
+                רוב האוניברסיטאות והמכללות בישראל מכירות באבחון <strong>מת"ל</strong> (מערכת תפקודי למידה) המבוצע במרכזי אבחון מוכרים או דרך המרכז הארצי לבחינות ולהערכה, וכן בחלק מהמוסדות באבחונים פסיכודידקטיים עדכניים. מומלץ לפנות מוקדם ככל האפשר למרכז התמיכה או לדיקנט הסטודנטים במוסד הלימודים.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <h3>הבהרה מקצועית</h3>
+        <p>
+          המידע בדף זה נועד למטרות פסיכוחינוך, העלאת מודעות והדרכה כללית בלבד. הוא אינו מהווה אבחון מקצועי, ייעוץ רפואי או תחליף לפנייה לפסיכולוג/ית חינוכי/ת, מאבחן/ת דידקטי/ת מוסמך/ת או איש מקצוע מטפל.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4>ניווט מהיר</h4>
+        <ul>
+          <li><a href="#what-is">מהי לקות למידה</a></li>
+          <li><a href="#types">סוגים עיקריים</a></li>
+          <li><a href="#emotions">ההיבט הרגשי</a></li>
+          <li><a href="#signs">סימנים לפי גיל</a></li>
+          <li><a href="#tools">כלים מעשיים</a></li>
+          <li><a href="#assessment">אבחון והתאמות</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>מדריך פסיכוחינוכי להבנת לקויות למידה • נבנה מתוך מחויבות לנגישות, חמלה וידע מבוסס-מחקר</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
