@@ -895,33 +895,76 @@ function initGuideBot() {
   );
 }
 
-/* 9. Hero Story Animation Play/Pause Control & Story Beats */
+/* 9. Hero Animated 3-Scene Pixar Story Player */
 function initHeroStory() {
-  const svg = document.getElementById("hero-story-svg");
+  const card = document.getElementById("hero-story-card");
   const toggleBtn = document.getElementById("hero-anim-toggle");
+  const stepTagEl = document.getElementById("story-step-tag");
   const storyLineEl = document.getElementById("hero-story-line");
-  const card = svg?.closest(".hero-story-card");
-  if (!svg || !toggleBtn) return;
+  if (!card || !toggleBtn) return;
 
-  const beats = [
-    "כל לומד יוצא לדרך עם הכלי שהכי מתאים למוח שלו — ספר, אוזניות או מפת חשיבה.",
-    "השבילים שונים והקצב שונה, אבל כל צעד קדימה בונה ביטחון ועצמאות.",
-    "כשמתאימים את השביל והכלים, כולם נפגשים בסוף באותה פסגה."
+  const slides = Array.from(card.querySelectorAll(".story-slide"));
+  const progBtns = Array.from(card.querySelectorAll(".story-prog-btn"));
+  if (!slides.length) return;
+
+  const scenes = [
+    {
+      tag: "סצנה 1 מתוך 3 • יוצאים לדרך",
+      text: "כל לומד יוצא לדרך עם הכלי שהכי מתאים למוח שלו — ספר, אוזניות או מפת חשיבה."
+    },
+    {
+      tag: "סצנה 2 מתוך 3 • שבילים שונים",
+      text: "השבילים שונים והקצב שונה — אבל כשמתאימים את הדרך, הביטחון והעצמאות צומחים."
+    },
+    {
+      tag: "סצנה 3 מתוך 3 • אותה פסגה",
+      text: "קצב שונה ודרך שונה — ובסוף כולם נפגשים וחוגגים באותה פסגה!"
+    }
   ];
 
+  const DURATION_MS = 5000;
+  let current = 0;
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let beatIdx = 0;
   let timerId = null;
 
-  function startBeats() {
-    if (!storyLineEl || timerId) return;
-    timerId = window.setInterval(() => {
-      beatIdx = (beatIdx + 1) % beats.length;
-      storyLineEl.textContent = beats[beatIdx];
-    }, 3300);
+  function showScene(index) {
+    current = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      const isActive = i === current;
+      slide.classList.toggle("active", isActive);
+      // Restart Ken Burns smoothly when re-entering a slide
+      if (isActive) {
+        const img = slide.querySelector("img");
+        if (img) {
+          img.style.animation = "none";
+          void img.offsetWidth;
+          img.style.animation = "";
+        }
+      }
+    });
+
+    progBtns.forEach((btn, i) => {
+      btn.classList.remove("active", "done");
+      if (i < current) btn.classList.add("done");
+      if (i === current) {
+        void btn.offsetWidth;
+        btn.classList.add("active");
+      }
+    });
+
+    if (stepTagEl && scenes[current]) stepTagEl.textContent = scenes[current].tag;
+    if (storyLineEl && scenes[current]) storyLineEl.textContent = scenes[current].text;
   }
 
-  function stopBeats() {
+  function startTimer() {
+    stopTimer();
+    timerId = window.setInterval(() => {
+      showScene(current + 1);
+    }, DURATION_MS);
+  }
+
+  function stopTimer() {
     if (timerId) {
       window.clearInterval(timerId);
       timerId = null;
@@ -930,17 +973,15 @@ function initHeroStory() {
 
   function applyPauseState() {
     if (paused) {
-      if (typeof svg.pauseAnimations === "function") svg.pauseAnimations();
-      card?.classList.add("anim-paused");
+      card.classList.add("anim-paused");
       toggleBtn.textContent = "הפעל ▶";
       toggleBtn.setAttribute("aria-pressed", "true");
-      stopBeats();
+      stopTimer();
     } else {
-      if (typeof svg.unpauseAnimations === "function") svg.unpauseAnimations();
-      card?.classList.remove("anim-paused");
+      card.classList.remove("anim-paused");
       toggleBtn.textContent = "השהה ⏸";
       toggleBtn.setAttribute("aria-pressed", "false");
-      startBeats();
+      startTimer();
     }
   }
 
@@ -949,6 +990,17 @@ function initHeroStory() {
     applyPauseState();
   });
 
+  progBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.goto);
+      if (!Number.isNaN(idx)) {
+        showScene(idx);
+        if (!paused) startTimer();
+      }
+    });
+  });
+
+  showScene(0);
   applyPauseState();
 }
 
