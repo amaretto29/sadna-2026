@@ -505,13 +505,13 @@
           </div>
         </div>
 
-        <!-- Part C: Tailored Learning Strategies -->
+        <!-- Part C: Tailored Learning Strategies (Including Comorbid Profiles) -->
         <div class="accommodations-box ef-strategies-box">
-          <h3>אסטרטגיות למידה מותאמות לקשב ולתפקודים ניהוליים</h3>
-          <p class="accommodations-sub">בחרו את האתגר המרכזי כדי לקבל אסטרטגיות פרקטיות שניתן ליישם כבר היום בבית, בכיתה ובמבחנים:</p>
+          <h3>אסטרטגיות למידה מותאמות — גם לשילובי לקויות (קומורבידיות)</h3>
+          <p class="accommodations-sub">במציאות, קשיים רבים מופיעים יחד (למשל קושי בקריאה לצד הפרעת קשב). בחרו את הפרופיל או השילוב הרלוונטי כדי לקבל כלים מדויקים ליישום מיידי:</p>
 
           <div class="tabs-wrapper" data-tabs="ef-strategies">
-            <div class="level-tabs" role="tablist" aria-label="אסטרטגיות למידה לפי אתגר">
+            <div class="level-tabs" role="tablist" aria-label="אסטרטגיות למידה לפי פרופיל ושילוב קשיים">
               <button type="button" class="level-tab active" role="tab" aria-selected="true" aria-controls="strat-focus" id="tab-strat-focus">
                 <span class="level-badge level-badge-1">קשב והתנעה</span>
                 <span class="level-tab-title">ריכוז, דחיינות וניהול זמן</span>
@@ -522,10 +522,25 @@
                 <span class="level-tab-title">פירוק משימות והחצנת זיכרון</span>
                 <span class="level-tab-sub">להפוך עומס לצעדים ברורים</span>
               </button>
+              <button type="button" class="level-tab" role="tab" aria-selected="false" aria-controls="strat-read-adhd" id="tab-strat-read-adhd">
+                <span class="level-badge level-badge-3">קריאה + קשב</span>
+                <span class="level-tab-title">דיסלקציה עם ADHD</span>
+                <span class="level-tab-sub">עקיפת עייפות קריאה ואיבוד שורה</span>
+              </button>
+              <button type="button" class="level-tab" role="tab" aria-selected="false" aria-controls="strat-write-adhd" id="tab-strat-write-adhd">
+                <span class="level-badge level-badge-2">כתיבה + קשב</span>
+                <span class="level-tab-title">דיסגרפיה וארגון הבעה</span>
+                <span class="level-tab-sub">להוציא את הידע מהראש לדף</span>
+              </button>
+              <button type="button" class="level-tab" role="tab" aria-selected="false" aria-controls="strat-math-adhd" id="tab-strat-math-adhd">
+                <span class="level-badge level-badge-1">חשבון + קשב</span>
+                <span class="level-tab-title">דיסקלקוליה וזיכרון עבודה</span>
+                <span class="level-tab-sub">סדר שלבים ומניעת טעויות היסח דעת</span>
+              </button>
               <button type="button" class="level-tab" role="tab" aria-selected="false" aria-controls="strat-exam" id="tab-strat-exam">
-                <span class="level-badge level-badge-3">למידה ומבחנים</span>
-                <span class="level-tab-title">למידה אקטיבית ובקרה במבחן</span>
-                <span class="level-tab-sub">שליפה יעילה וצמצום טעויות היסח דעת</span>
+                <span class="level-badge level-badge-3">שפות ומבחנים</span>
+                <span class="level-tab-title">אנגלית, שליפה ובקרה במבחן</span>
+                <span class="level-tab-sub">אסטרטגיות זיכרון ופיצוח שאלות</span>
               </button>
             </div>
 
@@ -563,19 +578,70 @@
               </div>
             </div>
 
+            <div class="tab-panel" role="tabpanel" id="strat-read-adhd" aria-labelledby="tab-strat-read-adhd" hidden>
+              <div class="chips-grid">
+                <div class="acc-chip">
+                  <strong>קריאה דו-ערוצית (האזנה + מעקב בעיניים)</strong>
+                  <span>האזנה להקראת הטקסט (ספר קולי או תוכנת TTS) תוך כדי מעקב בעיניים עם סרגל קריאה או אצבע — גם מורידה עומס פענוח וגם "נועלת" את הקשב על השורה.</span>
+                </div>
+                <div class="acc-chip">
+                  <strong>קריאה במנות קצרות + כותרת שוליים</strong>
+                  <span>במקום לקרוא דפים שלמים ולגלות ש"הראש ברח", עוצרים בסוף כל פסקה, מסמנים מילת מפתח אחת וכותבים בשוליים כותרת של 3 מילים ("על מה הפסקה?").</span>
+                </div>
+                <div class="acc-chip">
+                  <strong>שאלות קודם + צמצום עומס חזותי</strong>
+                  <span>קוראים את השאלות <em>לפני</em> הטקסט כדי לתת למוח מטרת חיפוש ברורה. מסתירים את המשך העמוד בדף לבן ומשתמשים בגופן גדול ובריווח מוגבר.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="strat-write-adhd" aria-labelledby="tab-strat-write-adhd" hidden>
+              <div class="chips-grid">
+                <div class="acc-chip">
+                  <strong>הפרדה בין "חשיבה" ל"עריכה"</strong>
+                  <span>שלב 1: שפיכת רעיונות חופשית או הכתבה קולית (Speech-to-Text) בלי לעצור לשגיאות כתיב; שלב 2: סידור לפסקאות; שלב 3: הגהה ובודק איות.</span>
+                </div>
+                <div class="acc-chip">
+                  <strong>תבניות כתיבה מוכנות (Scaffolding)</strong>
+                  <span>שימוש במבנה פסקה קבוע (טענה ← הסבר ← דוגמה ← סיכום) ובמחסן מילות קישור מוכן — מונע "שיתוק מול דף ריק" ומוריד עומס מזיכרון העבודה.</span>
+                </div>
+                <div class="acc-chip">
+                  <strong>הקלדה + שלד של 3 נקודות מראש</strong>
+                  <span>הקלדה במחשב עוקפת עייפות גרפומוטורית, וכתיבת 3 נקודות קצרות לפני תחילת התשובה מונעת סטייה מהנושא באמצע הכתיבה.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="strat-math-adhd" aria-labelledby="tab-strat-math-adhd" hidden>
+              <div class="chips-grid">
+                <div class="acc-chip">
+                  <strong>קידוד צבעים ושלבים ממוספרים</strong>
+                  <span>סימון סימני פעולות בצבעים קבועים (למשל <code>+</code> בירוק ו-<code>−</code> באדום) ופתרון במחברת משבצות מרווחת עם שורה ריקה בין שלב לשלב למניעת בלבול.</span>
+                </div>
+                <div class="acc-chip">
+                  <strong>החצנת שלבי ביניים (לא לחשב בראש)</strong>
+                  <span>כתיבת כל תוצאת ביניים על הדף משחררת את זיכרון העבודה ומונעת אובדן נתונים כשהקשב מוסח לרגע באמצע תרגיל ארוך.</span>
+                </div>
+                <div class="acc-chip">
+                  <strong>סקיצה לבעיות מילוליות + בדיקת סבירות</strong>
+                  <span>מציירים את הבעיה המילולית (מי / מה / כמה), ובסוף שואלים תמיד: "האם התוצאה הגיונית בכלל?" — מסנן מיידית טעויות חישוב והיסח דעת.</span>
+                </div>
+              </div>
+            </div>
+
             <div class="tab-panel" role="tabpanel" id="strat-exam" aria-labelledby="tab-strat-exam" hidden>
               <div class="chips-grid">
                 <div class="acc-chip">
-                  <strong>למידה אקטיבית במקום קריאה פסיבית</strong>
-                  <span>קריאה חוזרת של מחברת מרדימה את הקשב. עדיף להסביר את החומר בקול רם במילים שלך ("שיטת פיינמן"), להכין כרטיסיות שליפה (Flashcards) ולפתור שאלות קצרות.</span>
+                  <strong>אנגלית ושפות זרות בלקות קריאה/קשב</strong>
+                  <span>לימוד אוצר מילים ב"מנות" של 5–7 מילים עם תמונה, הגייה קולית ודוגמה אישית (Quizlet / Anki), לצד צפייה בתכנים אהובים עם כתוביות באנגלית.</span>
                 </div>
                 <div class="acc-chip">
                   <strong>פיצוח שאלה במבחן (מרקר + מספור)</strong>
                   <span>סמנו במרקר מילות הוראה ("הסבר", "השווה", "הדגם"), מספרו כל דרישה בשאלה (1, 2, 3) וסמנו ✓ על כל סעיף רק אחרי שכתבתם אותו.</span>
                 </div>
                 <div class="acc-chip">
-                  <strong>צ'קליסט בקרה ב-5 הדקות האחרונות</strong>
-                  <span>הקדישו 5 דקות בסוף המבחן לבדיקה ממוקדת: האם עניתי על כל הסעיפים? האם העתקתי נכון מספרים וסימני +/-? האם הפכתי את הדף האחרון?</span>
+                  <strong>למידה אקטיבית + צ'קליסט 5 דקות בסוף</strong>
+                  <span>לפני המבחן: הסבירו בקול רם במילים שלכם ("שיטת פיינמן"). ב-5 הדקות האחרונות במבחן: בדקו סעיפים, העתקת מספרים, סימני +/- והאם הפכתם את הדף האחרון.</span>
                 </div>
               </div>
             </div>
