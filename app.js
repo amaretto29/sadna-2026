@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAgeSigns();
   initMythCards();
   initScrollSpy();
+  initComments();
 });
 
 /* 1. Mobile Navigation */
@@ -313,3 +314,191 @@ function initScrollSpy() {
 
   sections.forEach((section) => observer.observe(section));
 }
+
+/* 7. Community Talkbacks / Comments (Netlify Forms + comments.json) */
+function initComments() {
+  const form = document.getElementById("comments-form");
+  const listEl = document.getElementById("comments-list");
+  const countEl = document.getElementById("comments-count");
+  const statusEl = document.getElementById("comment-status");
+  const submitBtn = document.getElementById("comment-submit");
+  if (!form || !listEl) return;
+
+  const PENDING_KEY = "ld_guide_pending_comments_v1";
+  let approvedComments = [];
+  let pendingComments = [];
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(PENDING_KEY));
+    if (Array.isArray(saved)) pendingComments = saved;
+  } catch {
+    // Ignore storage access issues
+  }
+
+  function formatDate(isoOrText) {
+    if (!isoOrText) return "";
+    const date = new Date(isoOrText);
+    if (Number.isNaN(date.getTime())) return isoOrText;
+    return date.toLocaleDateString("he-IL", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function createCommentCard(item, isPending) {
+    const card = document.createElement("article");
+    card.className = isPending ? "comment-card comment-card-pending" : "comment-card";
+
+    const header = document.createElement("div");
+    header.className = "comment-card-header";
+
+    const authorWrap = document.createElement("div");
+    authorWrap.className = "comment-author-wrap";
+
+    const nameEl = document.createElement("strong");
+    nameEl.className = "comment-author";
+    nameEl.textContent = item.name || "אנונימי";
+    authorWrap.appendChild(nameEl);
+
+    if (item.role) {
+      const roleEl = document.createElement("span");
+      roleEl.className = "comment-role-badge";
+      roleEl.textContent = item.role;
+      authorWrap.appendChild(roleEl);
+    }
+
+    if (isPending) {
+      const pendingBadge = document.createElement("span");
+      pendingBadge.className = "comment-pending-badge";
+      pendingBadge.textContent = "ממתין לאישור";
+      authorWrap.appendChild(pendingBadge);
+    }
+
+    header.appendChild(authorWrap);
+
+    if (item.date) {
+      const dateEl = document.createElement("time");
+      dateEl.className = "comment-date";
+      dateEl.textContent = formatDate(item.date);
+      header.appendChild(dateEl);
+    }
+
+    const bodyEl = document.createElement("p");
+    bodyEl.className = "comment-message";
+    bodyEl.textContent = item.message || "";
+
+    card.appendChild(header);
+    card.appendChild(bodyEl);
+    return card;
+  }
+
+  function renderComments() {
+    listEl.innerHTML = "";
+    const totalApproved = approvedComments.length;
+
+    if (countEl) {
+      countEl.textContent =
+        totalApproved === 1 ? "תגובה אחת" : `${totalApproved} תגובות`;
+    }
+
+    if (!pendingComments.length && !approvedComments.length) {
+      const empty = document.createElement("p");
+      empty.className = "comments-empty";
+      empty.textContent = "עדיין אין תגובות מאושרות — היו הראשונים לשתף או לשאול.";
+      listEl.appendChild(empty);
+      return;
+    }
+
+    pendingComments.forEach((item) => {
+      listEl.appendChild(createCommentCard(item, true));
+    });
+
+    approvedComments.forEach((item) => {
+      listEl.appendChild(createCommentCard(item, false));
+    });
+  }
+
+  function showStatus(text, type) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className = `comment-status comment-status-${type}`;
+    statusEl.removeAttribute("hidden");
+  }
+
+  fetch("comments.json", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : []))
+    .then((data) => {
+      if (Array.isArray(data)) {
+        approvedComments = data;
+      }
+      renderComments();
+    })
+    .catch(() => {
+      renderComments();
+    });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const role = String(formData.get("role") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !message) {
+      showStatus("נא למלא שם ותוכן תגובה לפני השליחה.", "error");
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "שולח...";
+    }
+
+    try {
+      const encoded = new URLSearchParams(formData).toString();
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encoded
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const newPending = {
+        name,
+        role,
+        message,
+        date: new Date().toISOString()
+      };
+      pendingComments = [newPending, ...pendingComments];
+
+      try {
+        sessionStorage.setItem(PENDING_KEY, JSON.stringify(pendingComments));
+      } catch {
+        // Ignore
+      }
+
+      form.reset();
+      renderComments();
+      showStatus(
+        "תודה על תגובתך! התגובה נשלחה בהצלחה ותפורסם באתר לאחר אישור.",
+        "success"
+      );
+    } catch {
+      showStatus(
+        "לא ניתן היה לשלוח את התגובה כרגע. ודאו שהאתר פועל דרך Netlify ושיש חיבור לרשת, ונסו שוב.",
+        "error"
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "שליחת תגובה לאישור";
+      }
+    }
+  });
+}
+

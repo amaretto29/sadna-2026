@@ -1025,6 +1025,93 @@
         </div>
       </div>
     </section>
+
+    <!-- Comments / Talkbacks Section (Netlify Forms) -->
+    <section class="section" id="comments">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-kicker">קהילה ושיח פתוח</span>
+          <h2>תגובות, שאלות ושיתופים</h2>
+          <p class="section-intro">
+            יש לכם שאלה, ניסיון אישי כהורים, מורים או לומדים, או טיפ שעזר לכם? מוזמנים לשתף כאן. כל תגובה עוברת אישור לפני פרסום כדי לשמור על שיח מכבד ובטוח.
+          </p>
+        </div>
+
+        <div class="comments-form-card">
+          <div class="privacy-notice" role="note">
+            <strong>שמירה על פרטיות:</strong> נא לא לפרסם שמות מלאים, מספרי טלפון, שמות בתי ספר או פרטים מזהים של ילדים ותלמידים.
+          </div>
+
+          <form
+            id="comments-form"
+            class="comments-form"
+            name="comments"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="comments">
+            <p class="hp-field" aria-hidden="true">
+              <label>אל תמלאו שדה זה: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="comment-name">שם או כינוי <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="comment-name"
+                  name="name"
+                  required
+                  maxlength="60"
+                  placeholder="למשל: דנה / אמא לתלמיד בכיתה ט'"
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="comment-role">תפקיד / זיקה</label>
+                <select id="comment-role" name="role">
+                  <option value="הורה">הורה</option>
+                  <option value="מורה / איש חינוך">מורה / איש חינוך</option>
+                  <option value="לומד/ת">לומד/ת</option>
+                  <option value="איש/אשת מקצוע">איש/אשת מקצוע</option>
+                  <option value="אחר">אחר</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="comment-body">התגובה שלכם <span class="req" aria-hidden="true">*</span></label>
+              <textarea
+                id="comment-body"
+                name="message"
+                rows="4"
+                required
+                maxlength="1200"
+                placeholder="כתבו כאן שאלה, מחשבה או שיתוף..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="comment-submit">שליחת תגובה לאישור</button>
+              <span class="form-hint">התגובה תישלח למערכת הניהול ותפורסם לאחר אישור.</span>
+            </div>
+
+            <div id="comment-status" class="comment-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+
+        <div class="comments-list-wrap">
+          <div class="comments-list-header">
+            <h3>תגובות מהקהילה</h3>
+            <span class="comments-count" id="comments-count">0 תגובות</span>
+          </div>
+          <div id="comments-list" class="comments-list" aria-live="polite">
+            <p class="comments-empty">עדיין אין תגובות מאושרות — היו הראשונים לשתף או לשאול.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -1045,6 +1132,7 @@
           <li><a href="#signs">סימנים לפי גיל</a></li>
           <li><a href="#tools">כלים מעשיים</a></li>
           <li><a href="#assessment">אבחון והתאמות</a></li>
+          <li><a href="#comments">תגובות ושיתופים</a></li>
         </ul>
       </div>
     </div>
