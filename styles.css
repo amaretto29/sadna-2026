@@ -621,7 +621,7 @@ body.theme-contrast .site-header {
 }
 
 .story-slide.active img {
-  animation: kenBurnsZoom 5.2s ease-out forwards;
+  animation: kenBurnsZoom 8.8s ease-out forwards;
 }
 
 .hero-story-card.anim-paused .story-slide.active img,
@@ -698,7 +698,7 @@ body.theme-contrast .site-header {
 }
 
 .story-prog-btn.active .story-prog-fill {
-  animation: storyProgress 5s linear forwards;
+  animation: storyProgress 8.5s linear forwards;
 }
 
 @keyframes storyProgress {

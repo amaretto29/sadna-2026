@@ -922,7 +922,7 @@ function initHeroStory() {
     }
   ];
 
-  const DURATION_MS = 5000;
+  const DURATION_MS = 8500;
   let current = 0;
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let timerId = null;
