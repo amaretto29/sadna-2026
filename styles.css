@@ -1300,6 +1300,248 @@ body.theme-contrast .site-header {
   color: var(--text-secondary);
 }
 
+.acc-chip code,
+.j-step code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.j-step code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.chips-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* 3-Level Accommodation Tabs */
+.level-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.level-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface-soft);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.level-tab:hover {
+  border-color: var(--brand-primary);
+}
+
+.level-tab.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.level-badge-1 {
+  background: var(--brand-sage-soft);
+  color: var(--brand-sage);
+}
+
+.level-badge-2 {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.level-badge-3 {
+  background: var(--brand-amber-soft);
+  color: var(--brand-amber);
+}
+
+.level-tab.active .level-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.level-tab-title {
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.level-tab-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.level-tab.active .level-tab-sub {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.level-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary-soft);
+  color: var(--text-primary);
+  font-size: 0.93rem;
+}
+
+.level-meta strong {
+  color: var(--brand-primary);
+}
+
+.policy-note {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-sage-soft);
+  border-right: 4px solid var(--brand-sage);
+  font-size: 0.93rem;
+  color: var(--text-primary);
+}
+
+.policy-note strong {
+  color: var(--brand-sage);
+}
+
+.policy-note ul {
+  margin: 8px 0 0;
+  padding-right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.policy-note-warn {
+  background: var(--brand-amber-soft);
+  border-right-color: var(--brand-amber);
+}
+
+.policy-note-warn strong {
+  color: var(--brand-amber);
+}
+
+/* Eligibility Criteria */
+.criteria-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 32px;
+}
+
+.criteria-header h3 {
+  font-size: 1.32rem;
+  margin-bottom: 6px;
+}
+
+.criteria-header p {
+  margin-bottom: 22px;
+}
+
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.criteria-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.criteria-num {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  padding: 3px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.criteria-card h4 {
+  font-size: 1.04rem;
+  margin-bottom: 8px;
+}
+
+.criteria-card p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* Pathways Comparison (MeLekut LeLemida vs. Regional Committee) */
+.pathways-section {
+  margin-bottom: 32px;
+}
+
+.pathways-header {
+  margin-bottom: 22px;
+}
+
+.pathways-header h3 {
+  font-size: 1.42rem;
+  margin-bottom: 8px;
+}
+
+.pathways-header p {
+  max-width: 78ch;
+  margin-bottom: 0;
+}
+
+.pathways-grid {
+  margin-bottom: 0;
+}
+
+.pathway-card h4 {
+  font-size: 1.32rem;
+  margin-bottom: 12px;
+}
+
+.pathway-malal {
+  border-top: 4px solid var(--brand-sage);
+}
+
+.pathway-regional {
+  border-top: 4px solid var(--brand-primary);
+}
+
+.tag-sage {
+  background: var(--brand-sage-soft);
+  color: var(--brand-sage);
+}
+
 .journey-strip {
   background: var(--brand-primary);
   color: #FFFFFF;
@@ -1510,7 +1752,8 @@ body.theme-contrast .site-header {
   }
 
   .tabs-nav,
-  .journey-steps {
+  .journey-steps,
+  .criteria-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1527,10 +1770,13 @@ body.theme-contrast .site-header {
   .hero-pillars,
   .info-grid-3,
   .tabs-nav,
+  .level-tabs,
   .signs-list,
   .myths-grid,
   .tips-grid,
   .chips-grid,
+  .chips-grid-2,
+  .criteria-grid,
   .journey-steps {
     grid-template-columns: 1fr;
   }
@@ -1543,6 +1789,7 @@ body.theme-contrast .site-header {
   .signs-card,
   .compare-card,
   .accommodations-box,
+  .criteria-box,
   .journey-strip {
     padding: 22px;
   }
