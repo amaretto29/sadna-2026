@@ -117,53 +117,166 @@
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-card">
-            <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
-              <!-- Soft organic background shapes -->
-              <circle cx="215" cy="175" r="138" fill="#E8F1F2"/>
-              <circle cx="315" cy="95" r="46" fill="#FBE8DC"/>
-              <circle cx="95" cy="265" r="36" fill="#E3EFE8"/>
+        <div class="hero-visual">
+          <div class="visual-card hero-story-card">
+            <div class="story-top-bar">
+              <span class="story-badge">אנימציה קצרה</span>
+              <button
+                type="button"
+                class="story-toggle-btn"
+                id="hero-anim-toggle"
+                aria-pressed="false"
+                aria-label="השהה או הפעל את האנימציה"
+              >
+                השהה ⏸
+              </button>
+            </div>
 
-              <!-- Neural pathways / different routes arriving at the same glowing star -->
-              <path d="M68 250C115 250 120 185 170 185C220 185 225 120 285 120C315 120 332 135 345 148" stroke="#1B4965" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0"/>
-              <path d="M68 210C110 210 132 125 190 135C240 144 252 215 305 188C325 178 338 164 348 152" stroke="#3E7C67" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 8"/>
-              <path d="M78 282C138 282 162 240 212 240C262 240 288 215 346 155" stroke="#D97742" stroke-width="3.5" stroke-linecap="round"/>
-
-              <!-- Nodes along pathways -->
-              <circle cx="68" cy="250" r="9" fill="#1B4965"/>
-              <circle cx="68" cy="210" r="8" fill="#3E7C67"/>
-              <circle cx="78" cy="282" r="8" fill="#D97742"/>
-
-              <circle cx="170" cy="185" r="7" fill="#FFFFFF" stroke="#1B4965" stroke-width="3"/>
-              <circle cx="190" cy="135" r="7" fill="#FFFFFF" stroke="#3E7C67" stroke-width="3"/>
-              <circle cx="212" cy="240" r="7" fill="#FFFFFF" stroke="#D97742" stroke-width="3"/>
-
-              <!-- Destination / Potential node -->
-              <circle cx="348" cy="152" r="24" fill="#FFFFFF" stroke="#1B4965" stroke-width="3"/>
-              <path d="M348 139L351.8 147.2L360.8 148.2L354.1 154.3L355.9 163.2L348 158.7L340.1 163.2L341.9 154.3L335.2 148.2L344.2 147.2L348 139Z" fill="#E9A84C"/>
-
-              <!-- Subtle card badges -->
-              <rect x="44" y="64" width="132" height="44" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
-              <circle cx="154" cy="86" r="10" fill="#E3EFE8"/>
-              <path d="M150 86L153 89L158 83" stroke="#3E7C67" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="64" y="79" width="70" height="6" rx="3" fill="#1B4965" fill-opacity="0.75"/>
-              <rect x="86" y="91" width="48" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.6"/>
-
-              <rect x="218" y="270" width="154" height="44" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
-              <circle cx="350" cy="292" r="10" fill="#FBE8DC"/>
-              <circle cx="350" cy="292" r="4" fill="#D97742"/>
-              <rect x="236" y="285" width="94" height="6" rx="3" fill="#1B4965" fill-opacity="0.75"/>
-              <rect x="266" y="297" width="64" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.6"/>
-
+            <svg
+              id="hero-story-svg"
+              viewBox="0 0 440 320"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="hero-svg"
+              role="img"
+              aria-label="אנימציה של שלושה לומדים שונים — אחד עם ספר, אחד עם אוזניות ואחד עם מפת חשיבה — הצועדים בשבילים שונים ומגיעים יחד לאותה פסגה זוהרת"
+            >
               <defs>
-                <filter id="shadow" x="34" y="56" width="348" height="270" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B4965" flood-opacity="0.08"/>
-                </filter>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EDF5F7"/>
+                  <stop offset="100%" stop-color="#FAF8F5"/>
+                </linearGradient>
+                <linearGradient id="hillGrad" x1="220" y1="115" x2="220" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#DFEFE9"/>
+                  <stop offset="100%" stop-color="#F2EFE9"/>
+                </linearGradient>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F6C36B" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#F6C36B" stop-opacity="0"/>
+                </radialGradient>
               </defs>
+
+              <!-- Sky & soft summit landscape -->
+              <rect width="440" height="320" rx="18" fill="url(#skyGrad)"/>
+              <path d="M0 165 Q 85 92, 165 148 T 345 190 T 440 165 L 440 320 L 0 320 Z" fill="url(#hillGrad)"/>
+
+              <!-- Subtle clouds -->
+              <g fill="#FFFFFF" opacity="0.75">
+                <ellipse cx="220" cy="48" rx="28" ry="11"/>
+                <ellipse cx="238" cy="44" rx="18" ry="9"/>
+                <ellipse cx="350" cy="64" rx="22" ry="8"/>
+              </g>
+
+              <!-- Summit Glow & Flag/Star (upper-left, RTL destination) -->
+              <circle cx="82" cy="86" r="46" fill="url(#starGlow)" class="summit-pulse"/>
+              <circle cx="82" cy="86" r="24" fill="#FFFFFF" stroke="#1B4965" stroke-width="2.5"/>
+              <path
+                d="M82 71 L86.3 80.2 L96.4 81.4 L88.9 88.2 L90.9 98.2 L82 93.2 L73.1 98.2 L75.1 88.2 L67.6 81.4 L77.7 80.2 Z"
+                fill="#E9A84C"
+                class="summit-star"
+              />
+              <!-- Celebratory sparkles around summit -->
+              <g fill="#E9A84C" class="summit-sparkles">
+                <circle cx="48" cy="62" r="3.5"/>
+                <circle cx="116" cy="56" r="3"/>
+                <circle cx="122" cy="108" r="2.8"/>
+                <circle cx="46" cy="112" r="2.5"/>
+              </g>
+
+              <!-- Path 1: Direct arc (Book / Reading) -->
+              <path
+                id="path-book"
+                d="M380 120 C 310 108, 210 92, 108 86"
+                stroke="#1B4965"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-opacity="0.35"
+              />
+              <!-- Path 2: Gentle winding route (Headphones / Listening) -->
+              <path
+                id="path-audio"
+                d="M380 198 C 325 202, 290 152, 232 162 C 174 172, 152 118, 108 92"
+                stroke="#2F6F5E"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-dasharray="7 7"
+                stroke-opacity="0.45"
+              />
+              <!-- Path 3: Stepped route (Mind-map / Visual steps) -->
+              <path
+                id="path-visual"
+                d="M380 272 L 320 272 L 320 236 L 252 236 L 252 198 L 184 198 L 184 152 L 136 152 L 106 102"
+                stroke="#C96A36"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-opacity="0.4"
+              />
+
+              <!-- Start markers -->
+              <circle cx="380" cy="120" r="6" fill="#1B4965" fill-opacity="0.3"/>
+              <circle cx="380" cy="198" r="6" fill="#2F6F5E" fill-opacity="0.3"/>
+              <circle cx="380" cy="272" r="6" fill="#C96A36" fill-opacity="0.3"/>
+
+              <!-- Learner 1: Book (Navy) -->
+              <g>
+                <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.74;0.92;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0 0 1 1; 0.4 0 0.6 1">
+                  <mpath href="#path-book"/>
+                </animateMotion>
+                <circle cx="0" cy="0" r="19" fill="#1B4965" stroke="#FFFFFF" stroke-width="2.5"/>
+                <!-- Friendly face -->
+                <circle cx="-5" cy="-4" r="1.8" fill="#FFFFFF"/>
+                <circle cx="5" cy="-4" r="1.8" fill="#FFFFFF"/>
+                <path d="M-5 2 Q 0 6.5, 5 2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                <!-- Mini open book badge -->
+                <rect x="-8" y="8" width="16" height="9" rx="2" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.2"/>
+                <line x1="0" y1="8.5" x2="0" y2="16.5" stroke="#1B4965" stroke-width="1.2"/>
+              </g>
+
+              <!-- Learner 2: Headphones (Sage) -->
+              <g>
+                <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.76;0.92;1" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1; 0.4 0 0.6 1">
+                  <mpath href="#path-audio"/>
+                </animateMotion>
+                <!-- Headphones arch -->
+                <path d="M-19 -2 A 19 19 0 0 1 19 -2" stroke="#142B3B" stroke-width="3" fill="none"/>
+                <rect x="-22" y="-5" width="5" height="11" rx="2.5" fill="#E9A84C"/>
+                <rect x="17" y="-5" width="5" height="11" rx="2.5" fill="#E9A84C"/>
+                <circle cx="0" cy="0" r="18" fill="#2F6F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+                <!-- Friendly face -->
+                <circle cx="-5" cy="-3" r="1.8" fill="#FFFFFF"/>
+                <circle cx="5" cy="-3" r="1.8" fill="#FFFFFF"/>
+                <path d="M-5 3 Q 0 7.5, 5 3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Learner 3: Mind-map / Steps (Amber) -->
+              <g>
+                <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.78;0.92;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0 0 1 1; 0.4 0 0.6 1">
+                  <mpath href="#path-visual"/>
+                </animateMotion>
+                <circle cx="0" cy="0" r="19" fill="#C96A36" stroke="#FFFFFF" stroke-width="2.5"/>
+                <!-- Friendly face -->
+                <circle cx="-5" cy="-4" r="1.8" fill="#FFFFFF"/>
+                <circle cx="5" cy="-4" r="1.8" fill="#FFFFFF"/>
+                <path d="M-5 2 Q 0 6.5, 5 2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                <!-- Mini mind-map nodes badge -->
+                <circle cx="0" cy="13" r="3" fill="#FFFFFF"/>
+                <circle cx="-8" cy="11" r="2.2" fill="#FDF0E7"/>
+                <circle cx="8" cy="11" r="2.2" fill="#FDF0E7"/>
+                <line x1="-6" y1="11.5" x2="-2" y2="12.8" stroke="#FFFFFF" stroke-width="1.2"/>
+                <line x1="6" y1="11.5" x2="2" y2="12.8" stroke="#FFFFFF" stroke-width="1.2"/>
+              </g>
             </svg>
-            <p class="visual-caption">
-              מסלולי למידה שונים יכולים להגיע לאותם הישגים — כשמספקים את המפה והכלים הנכונים.
+
+            <div class="story-legend" aria-label="מקרא הלומדים באנימציה">
+              <span class="legend-pill legend-book">ספר (קריאה)</span>
+              <span class="legend-pill legend-audio">אוזניות (האזנה)</span>
+              <span class="legend-pill legend-visual">מפת חשיבה (צעדים)</span>
+            </div>
+
+            <p class="visual-caption story-moral">
+              <strong>קצב שונה ודרך שונה — אותה פסגה.</strong>
+              <span>כשמתאימים את השביל והכלים, כל לומד יכול להגיע להישגים גבוהים.</span>
             </p>
           </div>
         </div>

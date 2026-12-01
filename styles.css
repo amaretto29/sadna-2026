@@ -547,6 +547,136 @@ body.theme-contrast .site-header {
   text-align: center;
 }
 
+.story-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.story-badge {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-sage);
+  background: var(--brand-sage-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.story-toggle-btn {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.story-toggle-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.summit-pulse {
+  transform-origin: 82px 86px;
+  animation: summitGlow 3s ease-in-out infinite;
+}
+
+.summit-sparkles {
+  animation: summitTwinkle 2.6s ease-in-out infinite;
+}
+
+.hero-story-card.anim-paused .summit-pulse,
+.hero-story-card.anim-paused .summit-sparkles {
+  animation-play-state: paused;
+}
+
+@keyframes summitGlow {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes summitTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.story-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.legend-pill::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-book {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.legend-book::before {
+  background: #1B4965;
+}
+
+.legend-audio {
+  background: var(--brand-sage-soft);
+  color: var(--brand-sage);
+}
+
+.legend-audio::before {
+  background: #2F6F5E;
+}
+
+.legend-visual {
+  background: var(--brand-amber-soft);
+  color: var(--brand-amber);
+}
+
+.legend-visual::before {
+  background: #C96A36;
+}
+
+.story-moral {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.story-moral strong {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--brand-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summit-pulse,
+  .summit-sparkles {
+    animation: none;
+  }
+}
+
 /* ==========================================================================
    Common Section Styling
    ========================================================================== */

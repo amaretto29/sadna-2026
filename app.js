@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollSpy();
   initComments();
   initGuideBot();
+  initHeroStory();
 });
 
 /* 1. Mobile Navigation */
@@ -892,6 +893,37 @@ function initGuideBot() {
     "bot",
     "שלום! אני עוזר המדריך. אפשר לשאול אותי במיידי על התאמות משרד החינוך, תוכנית מלקויות ללמידה, הפרעות קשב (ADHD), תפקודים ניהוליים, אסטרטגיות למידה או אבחונים."
   );
+}
+
+/* 9. Hero Story Animation Play/Pause Control */
+function initHeroStory() {
+  const svg = document.getElementById("hero-story-svg");
+  const toggleBtn = document.getElementById("hero-anim-toggle");
+  const card = svg?.closest(".hero-story-card");
+  if (!svg || !toggleBtn) return;
+
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyPauseState() {
+    if (paused) {
+      if (typeof svg.pauseAnimations === "function") svg.pauseAnimations();
+      card?.classList.add("anim-paused");
+      toggleBtn.textContent = "הפעל ▶";
+      toggleBtn.setAttribute("aria-pressed", "true");
+    } else {
+      if (typeof svg.unpauseAnimations === "function") svg.unpauseAnimations();
+      card?.classList.remove("anim-paused");
+      toggleBtn.textContent = "השהה ⏸";
+      toggleBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    paused = !paused;
+    applyPauseState();
+  });
+
+  applyPauseState();
 }
 
 
